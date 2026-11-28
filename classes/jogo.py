@@ -1,27 +1,27 @@
 import pygame
 from pygame.locals import *
-from constants import LARGURA, ALTURA, FPS, TITULO_JOGO
-from utils.asset_loader import imagem_fundo
+from configuracao import LARGURA, ALTURA, FPS, TITULO_JOGO
+from utils.assets import carregar_imagem
 from .jogador import Jogador
 
-class Game:
+
+class Jogo:
     def __init__(self):
         pygame.init()
 
-        # Tela e tela de fundo
+        # Tela e fundo
         self.tela = pygame.display.set_mode((LARGURA, ALTURA))
         pygame.display.set_caption(TITULO_JOGO)
-        self.fundo = imagem_fundo
+        self.fundo = carregar_imagem("fundo_teste.png", (LARGURA, ALTURA))
         self.clock = pygame.time.Clock()
 
-        # Criação das sprites (so criei os jogadores por enquanto)
+        # Criação das sprites (só os jogadores por enquanto)
         self.jogador1 = Jogador((50, 50), (K_w, K_s, K_a, K_d))
         self.jogador2 = Jogador((560, 400), (K_UP, K_DOWN, K_LEFT, K_RIGHT))
         self.todas_as_sprites = pygame.sprite.Group()
-        self.todas_as_sprites.add(self.jogador1, self.jogador2) 
-        
-        self.rodando = True
+        self.todas_as_sprites.add(self.jogador1, self.jogador2)
 
+        self.rodando = True
 
     def eventos(self):
         for event in pygame.event.get():
@@ -45,3 +45,5 @@ class Game:
                 self.desenhar()
 
             self.clock.tick(FPS)
+
+        pygame.quit()

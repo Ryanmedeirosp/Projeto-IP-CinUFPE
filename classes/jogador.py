@@ -1,5 +1,5 @@
 import pygame
-from constants import VELOCIDADE_JOGADOR, TAMANHO_JOGADOR
+from configuracao import VELOCIDADE_JOGADOR, TAMANHO_JOGADOR
 
 class Jogador(pygame.sprite.Sprite):
     def __init__(self, posicao, controles):

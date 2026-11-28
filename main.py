@@ -1,10 +1,10 @@
-import pygame
-from constants import LARGURA, ALTURA
-pygame.init()
-tela = pygame.display.set_mode((LARGURA, ALTURA))
-from classes.game import Game
+from classes.jogo import Jogo
 
-jogo = Game()
-jogo.executar()
 
-pygame.quit()
+def principal():
+    jogo = Jogo()
+    jogo.executar()
+
+
+if __name__ == "__main__":
+    principal()
