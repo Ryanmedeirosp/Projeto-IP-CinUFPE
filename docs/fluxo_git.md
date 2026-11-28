@@ -5,9 +5,9 @@ O repositório no GitHub é **obrigatório** na entrega, e o histórico de commi
 ## Branches
 - `main`: só código que funciona. Ninguém faz commit direto nela.
 - Uma branch por tarefa, criada a partir da `main` atualizada:
-  - `feature/player-movimento`
-  - `feature/coletaveis`
-  - `feature/hud-contador`
+  - `feature/jogador-movimento`
+  - `feature/contador-coletaveis`
+  - `feature/interface-barras`
   - `fix/colisao-borda`
   - `docs/relatorio`
 
@@ -24,7 +24,7 @@ Formato: `tipo: descrição curta no imperativo`
 
 | Tipo | Quando usar |
 |---|---|
-| `feat` | Nova funcionalidade (`feat: adiciona coletável Gem`) |
+| `feat` | Nova funcionalidade (`feat: adiciona coração verde`) |
 | `fix` | Correção de bug (`fix: impede jogador de sair da tela`) |
 | `docs` | Documentação (`docs: adiciona prints ao README`) |
 | `refactor` | Reorganização sem mudar comportamento |
@@ -32,7 +32,7 @@ Formato: `tipo: descrição curta no imperativo`
 | `assets` | Imagens, sons e músicas |
 
 ## Padrão de nomes no código
-- Arquivos e funções: `snake_case` (`collection_counter.py`, `check_collision`).
-- Classes: `PascalCase` (`CollectionCounter`).
-- Constantes: `MAIUSCULAS` (`SCREEN_WIDTH`).
+- Arquivos e funções: `snake_case` (`contador_coletaveis.py`, `aplicar_golpe`).
+- Classes: `PascalCase` (`ContadorColetaveis`).
+- Constantes: `MAIUSCULAS` (`LARGURA`, `VELOCIDADE_JOGADOR`).
 - Sem espaços nem acentos em nomes de arquivo.
