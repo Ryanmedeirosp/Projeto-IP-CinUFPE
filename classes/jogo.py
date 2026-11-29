@@ -33,15 +33,17 @@ class Jogo:
         self.todas_as_sprites.draw(self.tela)
         pygame.display.flip()
 
-    def update(self):
-        self.todas_as_sprites.update()
+    def update(self, dt):
+        self.todas_as_sprites.update(dt)
 
     def executar(self):
         while self.rodando:
             self.eventos()
-
+            
+            dt = self.clock.tick(FPS)
+            
             if self.rodando:
-                self.update()
+                self.update(dt)
                 self.desenhar()
 
             self.clock.tick(FPS)
