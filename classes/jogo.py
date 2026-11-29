@@ -15,12 +15,14 @@ class Jogo:
         self.fundo = carregar_imagem("fundo_teste.png", (LARGURA, ALTURA))
         self.clock = pygame.time.Clock()
 
-        # Criação das sprites (só os jogadores por enquanto)
-        self.jogador1 = Jogador((50, 50), (K_w, K_s, K_a, K_d))
-        self.jogador2 = Jogador((560, 400), (K_UP, K_DOWN, K_LEFT, K_RIGHT))
-        self.todas_as_sprites = pygame.sprite.Group()
-        self.todas_as_sprites.add(self.jogador1, self.jogador2)
-
+        # Jogadores
+        self.jogador1 = Jogador((50, 50), (K_w, K_s, K_a, K_d), None)
+        self.jogador2 = Jogador((560, 400), (K_UP, K_DOWN, K_LEFT, K_RIGHT), None)
+        self.jogador1.oponente = self.jogador2
+        self.jogador2.oponente = self.jogador1
+        
+        self.jogadores = [self.jogador1, self.jogador2]
+        
         self.rodando = True
 
     def eventos(self):
@@ -30,22 +32,26 @@ class Jogo:
 
     def desenhar(self):
         self.tela.blit(self.fundo, (0, 0))
-        self.todas_as_sprites.draw(self.tela)
+        
+        for player in self.jogadores:
+            player.draw(self.tela)
+        
         pygame.display.flip()
 
     def update(self, dt):
-        self.todas_as_sprites.update(dt)
+        for player in self.jogadores:
+            player.update(dt)
 
     def executar(self):
         while self.rodando:
             self.eventos()
             
-            dt = self.clock.tick(FPS)
+            dt = min(self.clock.tick(FPS) / 1000, 0.05)
             
             if self.rodando:
                 self.update(dt)
                 self.desenhar()
 
-            self.clock.tick(FPS)
-
         pygame.quit()
+        
+        

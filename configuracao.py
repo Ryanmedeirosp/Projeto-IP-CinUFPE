@@ -1,14 +1,13 @@
 import os
 
 # Tela
-TITULO_JOGO = 'Arena PvP - Projeto IP'
-ALTURA = 480
-LARGURA = 640
+TITULO_JOGO = "AssaCIn's Creed"
+LARGURA = 1024
+ALTURA = 640
 FPS = 60
-
-# Atributos do jogador
-VELOCIDADE_JOGADOR = 5
-TAMANHO_JOGADOR = 32
+# Atributos do jogador (LUCAS MUDAR DEPOIS)
+VELOCIDADE_JOGADOR = 200    # px/s
+RAIO_JOGADOR = 18        # px
 
 # Cores
 BRANCO = (255, 255, 255)

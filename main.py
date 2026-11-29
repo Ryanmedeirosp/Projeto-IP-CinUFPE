@@ -1,10 +1,10 @@
 from classes.jogo import Jogo
 
 
-def principal():
+def main():
     jogo = Jogo()
-    jogo.executar()
+    jogo.executar() # type: ignore
 
 
 if __name__ == "__main__":
-    principal()
+    main()

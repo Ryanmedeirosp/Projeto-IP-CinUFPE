@@ -2,30 +2,37 @@
 
 Aqui ficam as **classes que representam os objetos do jogo**. É a parte que mostra a Orientação a Objetos, que é requisito obrigatório do projeto.
 
-Regra: **um arquivo por classe**, com o nome do arquivo igual ao da classe em `snake_case` (`game_object.py` → `class GameObject`).
+Regra: **um arquivo por classe**, com o nome do arquivo igual ao da classe em `snake_case` (`contador_coletaveis.py` → `class ContadorColetaveis`).
 
-## Hierarquia sugerida
+## Classes do projeto
 
-```txt
-GameObject                  (game_object.py)  → classe base: posição, tamanho, imagem, desenhar
-├── Player                  (player.py)       → objeto controlado pelo usuário
-├── Enemy                   (enemy.py)        → opcional: obstáculo/inimigo
-└── Collectible             (collectible.py)  → classe base dos coletáveis
-    ├── Coin                (coin.py)         → coletável tipo 1
-    ├── Gem                 (gem.py)          → coletável tipo 2
-    └── Star                (star.py)         → coletável tipo 3
+Situação: **código** = já implementado; **esqueleto** = só as assinaturas, para os outros programarem contra elas; **cabeçalho** = ainda não implementado.
 
-CollectionCounter           (collection_counter.py) → registra quantos de cada tipo foram coletados
-Hud                         (hud.py)          → mostra os contadores na tela
-Text                        (text.py)         → desenha textos
-Game                        (game.py)         → junta tudo: loop, eventos, atualização e desenho
-```
+| Arquivo | Classe | Dono | Situação |
+|---|---|---|---|
+| `jogo.py` | `Jogo` | Davi | código (laço principal e desenho) |
+| `interface.py` | `Interface` | Davi | cabeçalho |
+| `jogador.py` | `Jogador` | Tiago | código (movimento, direção); métodos de combate são esqueleto |
+| `guerreiro.py`, `arqueiro.py`, `tanque.py` | classes de personagem | Tiago | cabeçalho |
+| `temporizador.py` | `Temporizador` | Pedro | esqueleto |
+| `ataque.py` | `Ataque` | Pedro | código |
+| `vida.py`, `escudo.py` | `Vida`, `Escudo` | Pedro | cabeçalho |
+| `arma.py` | `Arma` (base) | Daniel | esqueleto |
+| `punhos.py`, `espada.py` | `Punhos`, `Espada` | Daniel | cabeçalho |
+| `arco.py`, `flecha.py` | `Arco`, `Flecha` | Lucas | cabeçalho |
+| `mapa.py` | `Mapa` | Ryan | esqueleto |
+| `item_no_chao.py`, `bonus.py` | `ItemNoChao`, `Bonus` | Ryan | cabeçalho |
+| `contador_coletaveis.py` | `ContadorColetaveis` | Ryan | esqueleto |
 
-> Os nomes `Coin`, `Gem` e `Star` são exemplos. Quando o grupo definir o tema, renomeiem os arquivos e as classes (e atualizem este README).
+## Convenções
+- `update(dt)` atualiza um objeto com o tempo (`dt` em segundos) e `draw(tela)` o desenha. São os nomes do Pygame.
+- O `Jogador` herda de `pygame.sprite.Sprite`: o `Jogo` chama `update(dt)` pelo `Group` e `draw(tela)` em um laço.
+- As assinaturas dos métodos (seção 5 do roadmap) são um contrato entre as pessoas do grupo. **Avisar a equipe antes de mudar qualquer assinatura.**
+- Um dono por arquivo. Quem precisar mudar o arquivo de outra pessoa pede ao dono ou abre um pull request pequeno.
 
 ## Conceitos de OO que devem aparecer (citar no relatório)
 - **Classes e objetos**: cada elemento do jogo é uma instância.
-- **Herança**: `Player`, `Enemy` e `Collectible` herdam de `GameObject`; os 3 coletáveis herdam de `Collectible`.
-- **Polimorfismo**: cada coletável sobrescreve o que acontece ao ser coletado (pontos, efeito, som).
-- **Encapsulamento**: cada classe cuida dos próprios dados (ex.: só `CollectionCounter` altera os contadores).
-- **Composição**: `Game` possui um `Player`, uma lista de coletáveis, um `CollectionCounter` e um `Hud`.
+- **Herança**: `Jogador` herda de `Sprite`; as armas herdam de `Arma`; as classes de personagem herdam de `Jogador` **(planejado)**.
+- **Polimorfismo**: cada arma sobrescreve o que acontece ao apertar, soltar e carregar o botão **(planejado)**.
+- **Encapsulamento**: cada classe cuida dos próprios dados (por exemplo, só `ContadorColetaveis` altera os contadores) **(planejado)**.
+- **Composição**: `Jogo` possui os jogadores, o mapa, os itens e as flechas; cada `Jogador` possui uma arma **(planejado)**.
