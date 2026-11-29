@@ -1,18 +1,18 @@
 # assets/images/
 
-Imagens usadas no jogo.
+Imagens usadas no jogo. Hoje existe só o fundo de teste: os jogadores são desenhados por código (círculos). A arte própria é opcional e entra no fim do projeto.
 
 ## O que colocar aqui
-- **Jogador**: sprite do objeto controlado pelo usuário (ex.: `player.png`).
-- **Coletáveis**: uma imagem para cada um dos **3 tipos obrigatórios** (ex.: `coin.png`, `gem.png`, `star.png`).
-- **Inimigos/obstáculos** (opcional): `enemy.png`.
-- **Cenário**: `background.png`.
-- **Interface**: ícones do HUD (um ícone por tipo de coletável ao lado do contador), botões e telas de menu/game over.
+- **Cenário**: o fundo da arena (`fundo_teste.png` por enquanto).
+- **Personagens**: sprites do Guerreiro, do Arqueiro e do Tanque, se o grupo usar arte própria.
+- **Armas e flechas**: punhos, espada, escudo, arco e flechas.
+- **Coletáveis**: uma imagem para cada tipo (coração vermelho, coração verde, bônus de velocidade e poção).
+- **Interface**: ícones dos contadores, das barras e dos estados (atordoamento, imunidade).
 
 ## Recomendações
 - Formato `.png` (aceita transparência).
-- Manter os tamanhos coerentes com as dimensões definidas em `constants.py`.
-- Se o jogo tiver animações, criem subpastas por personagem (ex.: `images/player/walk_1.png`).
+- Manter os tamanhos coerentes com o raio do jogador (`RAIO_JOGADOR`) e com as dimensões da janela, definidos em `configuracao.py`.
+- Se houver animações, criar subpastas por personagem (por exemplo, `images/guerreiro/`).
 
 ## Créditos
 Liste abaixo a origem e a licença de cada imagem que não foi feita pelo grupo:

@@ -4,12 +4,13 @@ Capturas de tela do jogo **funcionando**. São obrigatórias na entrega: aparece
 
 ## O que capturar (mínimo)
 1. Tela inicial / menu (se houver).
-2. Jogador se movendo com os coletáveis na tela.
-3. HUD mostrando o contador de **cada um dos 3 tipos** com valores diferentes de zero.
-4. Tela de fim de jogo / vitória (se houver).
+2. Os dois jogadores se movendo na arena, com armas e itens no chão.
+3. A interface mostrando o contador de **cada tipo de coletável** (coração vermelho, coração verde, bônus de velocidade e poção), com valores diferentes de zero.
+4. Um combate (ataque, escudo ou flecha).
+5. Tela de fim de rodada e de fim de partida.
 
 ## Padrão de nomes
-`01_menu.png`, `02_gameplay.png`, `03_hud_contadores.png`, `04_game_over.png`
+`01_menu.png`, `02_arena.png`, `03_contadores.png`, `04_combate.png`, `05_fim_de_partida.png`
 
 ## Dicas
 - Tirar os prints da versão final do jogo, perto da entrega.

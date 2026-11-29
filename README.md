@@ -18,7 +18,9 @@ As armas (espada, escudo e arco) e os itens (corações, bônus de velocidade e 
 Os documentos de projeto estão em [`docs/`](docs/): `GDD_v0.2.pdf` (regras e design do jogo) e `Roadmap_v1.0.pdf` (plano de execução).
 
 ### Estado atual
-Hoje o jogo abre uma janela com um fundo de teste e dois jogadores (quadrados vermelhos), um movido com W A S D e outro com as setas. Todo o restante (combate, armas, coletáveis, contador, rodadas e interface) está **(planejado)** e é implementado seguindo o roadmap. Os arquivos que só têm o cabeçalho ainda não foram implementados.
+Hoje o jogo abre uma janela com um fundo de teste e dois jogadores desenhados como círculos vermelhos: um movido com W A S D e outro com as setas. O movimento usa `dt` (tempo entre quadros), a diagonal é normalizada, os jogadores não saem da janela e cada um tem uma linha azul que aponta sempre para o oponente. Todo o restante (combate, armas, coletáveis, contador, rodadas e interface) está **(planejado)** e é implementado seguindo o roadmap.
+
+Os arquivos que só têm o cabeçalho ainda não foram implementados. Alguns têm só as assinaturas (esqueleto), para que todos programem contra o mesmo contrato.
 
 ### Requisitos mínimos (obrigatórios)
 - [ ] Sistema interativo em ambiente **2D** — _duelo em arena 2D vista de cima, feito com Pygame._
@@ -93,11 +95,15 @@ _Adicionar aqui os prints do jogo funcionando (ficam em [`docs/screenshots/`](do
 
 ## 🏗️ Arquitetura do projeto
 
-Todo o código é escrito seguindo a PEP 8. Os nomes do jogo ficam em português; os nomes que vêm do Python e do Pygame continuam em inglês.
+Todo o código é escrito seguindo a PEP 8. Os nomes do jogo ficam em português; os nomes que vêm do Python e do Pygame (`update`, `draw`, `radius`) continuam em inglês.
 
 ### Estrutura do projeto
 
-A estrutura de pastas foi reorganizada em 28/11/2026, a partir do código inicial e do GDD. Os arquivos já com código são `main.py`, `configuracao.py`, `classes/jogo.py`, `classes/jogador.py` e `utils/assets.py`. Os demais só têm o cabeçalho com a descrição e o responsável **(planejado)**.
+A estrutura de pastas foi reorganizada em 28/11/2026, a partir do código inicial e do GDD.
+
+- **Com código:** `main.py`, `configuracao.py`, `classes/jogo.py`, `classes/jogador.py`, `classes/ataque.py` e `utils/assets.py`.
+- **Só com as assinaturas (esqueleto):** `classes/arma.py`, `classes/temporizador.py`, `classes/mapa.py`, `classes/contador_coletaveis.py` e `utils/combate.py`.
+- **Só com o cabeçalho:** os demais arquivos **(planejado)**.
 
 ```txt
 Projeto-IP-CinUFPE/
@@ -143,6 +149,12 @@ Projeto-IP-CinUFPE/
 
 Cada arquivo novo começa com um comentário explicando o que deve ser implementado nele e quem é o responsável.
 
+### Convenções entre módulos
+- Objetos que mudam com o tempo têm `update(dt)`, e os que se desenham têm `draw(tela)`. Esses são os nomes do Pygame.
+- O `Jogador` herda de `pygame.sprite.Sprite`: o `Jogo` chama o `update(dt)` pelo `Group` e chama o `draw(tela)` de cada jogador em um laço.
+- O `dt` é o tempo, em segundos, desde o quadro anterior, limitado a 0,05 s. Todas as velocidades estão em pixels por segundo.
+- As assinaturas dos métodos são um contrato entre as pessoas do grupo: qualquer mudança deve ser avisada à equipe.
+
 ### Diagrama de classes **(planejado)**
 
 ```mermaid
@@ -179,8 +191,7 @@ _Ajustar o diagrama quando a hierarquia final for decidida (por exemplo, se as c
 |---|---|---|
 | Python 3 | Linguagem do projeto | Obrigatória na disciplina |
 | Pygame | Janela, desenho 2D, teclado, colisões e (opcionalmente) sons | Biblioteca de jogos 2D em Python, adequada ao nível da disciplina e com muita documentação; recomendada pelos monitores |
-| Git / GitHub | Versionamento e entrega | Uso obrigatório; permite trabalhar em seis pessoas com um branch por funcionalidade (ver [`docs/fluxo_git.md`](docs/fluxo_git.md)) |
-| GitHub | Gerenciar tarefas | Recomendação dos monitores; fica no mesmo lugar do código |
+| Git / GitHub | Versionamento, tarefas e entrega | Uso obrigatório; permite trabalhar em seis pessoas com uma branch por funcionalidade (ver [`docs/fluxo_git.md`](docs/fluxo_git.md)); recomendação dos monitores para gerenciar tarefas |
 | _Discord / WhatsApp_ | _Comunicação do grupo_ | _..._ |
 
 ---
@@ -191,28 +202,28 @@ Quem fez o quê. Detalhes em [`docs/divisao_tarefas.md`](docs/divisao_tarefas.md
 
 | Integrante | Contribuições |
 |---|---|
-| Tiago Leal | Núcleo do jogador, entrada por botões, classes Guerreiro, Arqueiro e Tanque, e integração dos pull requests **(planejado)** |
+| Tiago Leal | Núcleo do jogador (movimento com `dt`, diagonal normalizada e direção para o oponente já feitos), entrada por botões, classes Guerreiro, Arqueiro e Tanque, e integração dos pull requests |
 | Pedro Arthur | Combate (`aplicar_golpe` e matriz de defesa), vida, escudo, temporizador e testes **(planejado)** |
 | Davi Ferro | Fluxo do jogo (rodadas, melhor de 3), interface e menus **(planejado)** |
 | Ryan Medeiros | Arena, colisões, itens no chão, bônus e contador de coletáveis; primeira versão do mapa |
-| Daniel Barros | Armas corpo a corpo, geometria e depois a arte **(planejado)** |
+| Daniel Barros | Armas corpo a corpo e geometria; depois a arte **(planejado)** |
 | Lucas Rangel | Arco e flechas, configuração e documentação **(planejado)** |
 
 ---
 
 ## 📚 Conceitos da disciplina utilizados
 
-_Os locais abaixo são planejados. Atualizar com os arquivos e classes reais no fim do projeto._
+_Os locais marcados como **(planejado)** ainda serão implementados. Atualizar com os arquivos e classes reais no fim do projeto._
 
 | Conceito | Onde foi usado |
 |---|---|
-| Classes e objetos | `Jogo` e `Jogador` (já existem); `Arma`, `Flecha`, `Mapa` **(planejado)** |
+| Classes e objetos | `Jogo`, `Jogador` e `Ataque` (já existem); `Arma`, `Flecha`, `Mapa` **(planejado)** |
 | Herança | `Jogador(pygame.sprite.Sprite)` (já existe); `Espada(Arma)`, `Arco(Arma)`, `Guerreiro(Jogador)` **(planejado)** |
-| Polimorfismo | `ao_soltar()` e `atualizar(dt)` em cada arma; só o `Escudo` sobrescreve `ao_apertar()` **(planejado)** |
+| Polimorfismo | `ao_soltar()` e `update(dt)` em cada arma; só o `Escudo` sobrescreve `ao_apertar()` **(planejado)** |
 | Encapsulamento | `Vida` e `ContadorColetaveis` (valores alterados só por métodos) **(planejado)** |
 | Laços de repetição | Laço principal do jogo em `Jogo.executar()` (já existe) |
-| Condicionais | Entrada de teclas em `Jogador.update()` (já existe); regras de colisão, bloqueio, aparada e fim de rodada **(planejado)** |
-| Listas | Itens no chão, flechas, obstáculos **(planejado)** |
+| Condicionais | Entrada de teclas em `Jogador._deslocamento()` e limites da janela em `Jogador.update()` (já existem); regras de colisão, bloqueio, aparada e fim de rodada **(planejado)** |
+| Listas | `Jogo.Jogadores` (já existe); itens no chão, flechas, obstáculos **(planejado)** |
 | Dicionários | Contadores por tipo de coletável, teclas de cada jogador **(planejado)** |
 | Funções | `carregar_imagem(...)` em `utils/assets.py` (já existe); `aplicar_golpe(...)` em `utils/combate.py` **(planejado)** |
 | Módulos / imports | Separação em `classes/` e `utils/` (já existe) |
