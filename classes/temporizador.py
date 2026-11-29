@@ -12,11 +12,11 @@ class Temporizador:
 
     def update(self, dt):
         """Avança o cronômetro em dt segundos."""
-        pass
+        self.restante = max(0.0, self.restante - dt)
 
     @property
     def terminou(self):
-        return False
+        return self.restante <= 0
 
     def reiniciar(self):
-        pass
+        self.restante = self.duracao
