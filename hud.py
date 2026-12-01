@@ -1,0 +1,22 @@
+"""Contadores separados por jogador, sem imagens."""
+import pygame
+from settings import *
+
+
+class HUD:
+    def __init__(self, fontes):
+        self.fontes = fontes
+
+    def text(self, superficie, valor, posicao, cor=COR_TEXTO, tamanho='pequena'):
+        superficie.blit(self.fontes[tamanho].render(valor, True, cor), posicao)
+
+    def draw(self, superficie, jogadores):
+        for jogador, x in zip(jogadores, (30, 505)):
+            controles = 'WASD' if jogador.numero == 1 else 'SETAS'
+            self.text(superficie, f'JOGADOR {jogador.numero}  |  {controles}', (x, 14), jogador.cor, 'media')
+            self.text(superficie, f'Moedas: {jogador.contadores["moeda"]}', (x, 52), DOURADO)
+            self.text(superficie, f'Espadas: {jogador.contadores["espada"]}', (x + 135, 52), PRATEADO)
+            self.text(superficie, f'Arcos: {jogador.contadores["arco"]}', (x + 280, 52), MARROM)
+        pygame.draw.line(superficie, (65, 68, 75), (30, 88), (930, 88), 1)
+        self.text(superficie, 'CHECKPOINT 1  |  R: reiniciar  |  ESC: sair', (30, 665))
+        self.text(superficie, 'Moeda: círculo amarelo   Espada: retângulo cinza   Arco: círculo marrom', (30, 691), (170, 175, 185))
