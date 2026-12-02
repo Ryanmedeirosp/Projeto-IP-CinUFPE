@@ -14,5 +14,5 @@ Testes simples, escritos com `unittest`, para conferir que as regras do jogo con
 A partir da raiz do projeto:
 
 ```
-python -m unittest discover -s testes -t .
+python -m unittest discover -s testes
 ```
