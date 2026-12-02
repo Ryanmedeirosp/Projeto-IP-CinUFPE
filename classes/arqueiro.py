@@ -1,2 +1,0 @@
-# Classe Arqueiro.
-# Dono: Tiago

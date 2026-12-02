@@ -1,2 +1,0 @@
-# Classe Tanque.
-# Dono: Tiago

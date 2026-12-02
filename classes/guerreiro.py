@@ -1,2 +1,0 @@
-# Classe Guerreiro.
-# Dono: Tiago
