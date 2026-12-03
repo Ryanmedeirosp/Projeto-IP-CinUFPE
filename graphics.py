@@ -7,7 +7,7 @@ porque convert_alpha() depende do formato da tela.
 from functools import lru_cache
 from pathlib import Path
 import pygame
-from settings import VERMELHO
+from settings import CORES
 
 PASTA_ASSETS = Path(__file__).resolve().parent / 'assets'
 
@@ -29,9 +29,9 @@ def item_sprite(tipo):
 
 
 def player_sprite(cor):
-    return load_sprite('players/red_warrior.png' if cor == VERMELHO else 'players/blue_warrior.png')
+    return load_sprite('players/red_warrior.png' if cor == CORES.vermelho else 'players/blue_warrior.png')
 
 
 def heart(superficie, x, y, nivel, cor):
-    faccao = 'red' if cor == VERMELHO else 'blue'
+    faccao = 'red' if cor == CORES.vermelho else 'blue'
     superficie.blit(load_sprite(f'ui/heart_{faccao}_{nivel}.png'), (x, y))

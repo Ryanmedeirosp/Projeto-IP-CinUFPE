@@ -3,7 +3,7 @@
 Parte do mapa: lê assets/maps/arena.txt e produz assets/maps/arena.png com o
 mesmo tamanho da matriz (COLUNAS x LINHAS tiles de TAMANHO_CELULA px).
 A arte é feita em baixa resolução (meio tile) e ampliada 2x sem suavização,
-para manter o visual de pixel art. Usa só pygame, sem dependência nova.
+para manter o visual de pixel art.
 
 Rodar a partir da raiz do projeto:
     python tools/generate_assets.py
@@ -18,7 +18,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 import pygame
-from settings import COLUNAS, LINHAS, TAMANHO_CELULA
+from settings import ARENA
+COLUNAS, LINHAS, TAMANHO_CELULA = ARENA.colunas, ARENA.linhas, ARENA.tamanho_celula
 
 MAPAS = RAIZ / 'assets' / 'maps'
 PIXEL = TAMANHO_CELULA // 2  # cada tile é desenhado com 18x18 e ampliado 2x

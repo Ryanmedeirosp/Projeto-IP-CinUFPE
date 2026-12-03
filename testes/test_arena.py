@@ -16,7 +16,7 @@ os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pygame
-from settings import *
+from settings import ARENA
 from arena import Arena, MATRIZ_MAPA
 import graphics
 
@@ -63,7 +63,7 @@ class TestArena(unittest.TestCase):
                 Arena(caminho)
 
     def test_png_oficial_tem_o_tamanho_da_matriz(self):
-        self.assertEqual(Arena().imagem.get_size(), (COLUNAS * TAMANHO_CELULA, LINHAS * TAMANHO_CELULA))
+        self.assertEqual(Arena().imagem.get_size(), (ARENA.colunas * ARENA.tamanho_celula, ARENA.linhas * ARENA.tamanho_celula))
 
     def test_clear_line(self):
         arena = Arena()
