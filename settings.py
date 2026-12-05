@@ -41,6 +41,11 @@ class ConfigArmas:
 
 
 @dataclass(frozen=True)
+class ConfigPartida:
+    duracao: float = 60.0  # duração da partida em segundos
+
+
+@dataclass(frozen=True)
 class ConfigColetaveis:
     tamanho: int = 24
     distancia_minima_spawn: int = 36
@@ -92,6 +97,7 @@ TELA = ConfigTela()
 ARENA = ConfigArena()
 JOGADOR = ConfigJogador()
 COLETAVEIS = ConfigColetaveis()
+PARTIDA = ConfigPartida()
 SOM = ConfigSom()
 CORES = Cores()
 CONTROLES = {
