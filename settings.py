@@ -1,4 +1,3 @@
-"""Configurações do jogo: cada grupo de valores é uma dataclass imutável."""
 from dataclasses import dataclass, field
 import pygame
 
@@ -14,11 +13,13 @@ class ConfigTela:
 
 @dataclass(frozen=True)
 class ConfigArena:
-    tamanho_celula: int = 36
+    tamanho_celula: int = 36 
     colunas: int = 25
     linhas: int = 15
-    x: int = 30
+    x: int = 30                      # canto superior esquerdo
     y: int = 104
+    inicio_jogador1: tuple = (1, 7)  # tile (coluna, linha)
+    inicio_jogador2: tuple = (23, 7)
 
 
 @dataclass(frozen=True)
@@ -38,17 +39,23 @@ class ConfigMoedas:
 class ConfigArmas:
     intervalo_spawn: float = 5.0
     maximo: int = 4
+    tipos: tuple = ('espada', 'arco')
+    
 
 
 @dataclass(frozen=True)
 class ConfigColetaveis:
     tamanho: int = 24
     distancia_minima_spawn: int = 36
-    tipos: tuple = ('moeda', 'espada', 'arco')
     # Grupos dentro de grupos
     moedas: ConfigMoedas = field(default_factory=ConfigMoedas)
     armas: ConfigArmas = field(default_factory=ConfigArmas)
 
+    @property
+    def tipos(self):
+        # Tupla com todos os tipos de coletaveis    
+        return ('moeda',) + self.armas.tipos
+    
 
 @dataclass(frozen=True)
 class ConfigSom:
@@ -65,7 +72,6 @@ class Cores:
     dourado: tuple = (242, 192, 73)
     prateado: tuple = (198, 204, 212)
     marrom: tuple = (190, 125, 65)
-    # Arena (eu acho?)
     fundo: tuple = (21, 23, 27)
     chao: tuple = (40, 43, 49)
     parede: tuple = (120, 126, 137)

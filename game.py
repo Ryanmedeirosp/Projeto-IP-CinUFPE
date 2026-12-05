@@ -7,8 +7,8 @@ from hud import HUD
 
 
 class Game:
-    def __init__(self, fontes, audio):
-        self.arena = Arena()
+    def __init__(self, fontes, audio=None, arena=None):
+        self.arena = arena if (arena is not None) else Arena()  # Evita reconstruir arena a cada restart
         self.jogadores = [
             Player(1, self.arena.posicoes_iniciais[0], CORES.vermelho, CONTROLES["WASD"], (1, 0)),
             Player(2, self.arena.posicoes_iniciais[1], CORES.azul, CONTROLES["SETAS"], (-1, 0)),
