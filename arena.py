@@ -14,28 +14,44 @@ CAMINHO_MAPA = PASTA_MAPAS / 'arena.txt'
 CAMINHO_IMAGEM = PASTA_MAPAS / 'arena.png'
 MATRIZ_MAPA = CAMINHO_MAPA.read_text(encoding='utf-8').splitlines()
 
+LARGURA_PX = ARENA.colunas * ARENA.tamanho_celula
+ALTURA_PX  = ARENA.linhas  * ARENA.tamanho_celula
+
+
+def validar_matriz(matriz):
+    # Garante o tamano certo e só '#' e '.'
+    tamanho_certo = len(matriz) == ARENA.linhas and all(len(linha) == ARENA.colunas for linha in matriz)
+    simbolos_certos = all(set(linha) <= {"#", "."} for linha in matriz)
+    if (not (tamanho_certo and simbolos_certos)): raise ValueError("Matriz da arena inválida")
 
 class Arena:
     def __init__(self, caminho_imagem=CAMINHO_IMAGEM):
-        lado = ARENA.tamanho_celula  # lado de um tile, em px
-
-        if len(MATRIZ_MAPA) != ARENA.linhas or any(len(linha) != ARENA.colunas or set(linha) - {'#', '.'} for linha in MATRIZ_MAPA):
-            raise ValueError('Matriz da arena inválida')
-        self.imagem = pygame.image.load(str(caminho_imagem)).convert()
-        if self.imagem.get_size() != (ARENA.colunas * lado, ARENA.linhas * lado):
-            raise ValueError('A imagem não corresponde às dimensões da matriz')
-        self.paredes = []
-        self.chao = []
-        self.retangulo = pygame.Rect(ARENA.x, ARENA.y, ARENA.colunas * lado, ARENA.linhas * lado)
+        validar_matriz(MATRIZ_MAPA)
+        self.imagem = self.carregar_imagem(caminho_imagem)
+        self.retangulo = pygame.Rect(ARENA.x, ARENA.y, LARGURA_PX, ALTURA_PX)
+        self.paredes, self.chao = self.ler_tiles()
+        self.posicoes_iniciais = [self.tile_center(*ARENA.inicio_jogador1), self.tile_center(*ARENA.inicio_jogador2)]
+    
+    
+    @staticmethod
+    def carregar_imagem(caminho):
+        imagem = pygame.image.load(str(caminho)).convert()
+        if (imagem.get_size() != (LARGURA_PX, ALTURA_PX)): raise ValueError('A imagem não corresponde as dimensões da matriz')
+        return imagem
+    
+    
+    @staticmethod
+    def ler_tiles():
+        lado = ARENA.tamanho_celula
+        paredes, chao = [], []
         for y, linha in enumerate(MATRIZ_MAPA):
             for x, celula in enumerate(linha):
                 retangulo = pygame.Rect(ARENA.x + x * lado, ARENA.y + y * lado, lado, lado)
-                if celula == '#':
-                    self.paredes.append(retangulo)
-                else:
-                    self.chao.append(retangulo.center)
-        self.posicoes_iniciais = [self.tile_center(1, 7), self.tile_center(23, 7)]
-
+                if (celula == "#"):    paredes.append(retangulo)
+                else:                  chao.append(retangulo.center)
+        return paredes, chao
+        
+    
     def tile_center(self, x, y):
         lado = ARENA.tamanho_celula
         return ARENA.x + x * lado + lado // 2, ARENA.y + y * lado + lado // 2
@@ -50,9 +66,16 @@ class Arena:
         return not any(parede.clipline(a, b) for parede in self.paredes)
 
     def free_position(self, jogadores, itens):
-        ocupadas = [pygame.Vector2(objeto.retangulo.center) for objeto in list(jogadores) + list(itens)]
-        opcoes = [posicao for posicao in self.chao
-                  if all(pygame.Vector2(posicao).distance_to(ocupada) >= COLETAVEIS.distancia_minima_spawn for ocupada in ocupadas)]
+        
+        minimo = COLETAVEIS.distancia_minima_spawn ** 2   # Comparar o quadrado das distancias
+        
+        ocupadas = [objeto.retangulo.center for objeto in (*jogadores, *itens)]
+        opcoes = [
+            posicao 
+            for posicao in self.chao
+                if all((posicao[0] - x) ** 2 + (posicao[1] - y) ** 2 >= minimo 
+                    for x, y in ocupadas)
+        ]
         return random.choice(opcoes) if opcoes else None
 
     def draw(self, superficie):
