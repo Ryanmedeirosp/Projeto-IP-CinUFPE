@@ -8,7 +8,7 @@ from menu import Menu
 class App:
     def __init__(self):
         pygame.init()
-        pygame.display.set_caption("AssaCin's Creed - Checkpoint 1")
+        pygame.display.set_caption("AssaCIn's Creed")
         self.janela = pygame.display.set_mode((TELA.largura, TELA.altura))
         self.arena = Arena()
         self.relogio = pygame.time.Clock()
