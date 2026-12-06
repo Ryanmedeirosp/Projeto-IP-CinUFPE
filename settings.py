@@ -94,7 +94,19 @@ class Controles:
     baixo: int
     esquerda: int
     direita: int
+    ataque: int
 
+@dataclass(frozen=True)
+class ConfigCombate:
+    vida_max: int = 6
+    dano: int = 1
+    recarga: float = 1.0
+    usos_arma: int = 3
+    alcance_espada: int = 58
+    cos_cone: float = 0.6428 #Cone de 100 graus no qual a espada atacará
+    duracao_golpe: float = 0.16
+    velocidade_flecha: int = 420
+    duracao_flecha: float = 1.4
 
 # Instâncias utilizadas pelo restante do projeto
 TELA = ConfigTela()
@@ -105,7 +117,10 @@ PARTIDA = ConfigPartida()
 SOM = ConfigSom()
 CORES = Cores()
 
+COMBATE = ConfigCombate()
+
 CONTROLES = {
-    "WASD": Controles(pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d),
-    "SETAS": Controles(pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT),
+    "WASD": Controles(pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d, pygame.K_f),
+    "SETAS": Controles(pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT, pygame.K_RETURN),
+
 }

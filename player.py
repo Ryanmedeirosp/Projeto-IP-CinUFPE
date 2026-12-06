@@ -1,6 +1,6 @@
 """Uma classe Player representa os dois jogadores; sem sprites de imagem."""
 import pygame
-from settings import JOGADOR, COLETAVEIS
+from settings import JOGADOR, COLETAVEIS, COMBATE
 
 
 class Player:
@@ -14,8 +14,16 @@ class Player:
         self.direcao = pygame.Vector2(direcao)
         # Coletaveis
         self.contadores = {tipo: 0 for tipo in COLETAVEIS.tipos}
+        #Combate
+        self.vida = COMBATE.vida_max
+        self.arma = None
+        self.usos = 0
+        self.recarga = 0.0
 
     def update(self, delta_tempo, teclas, arena):
+
+        self.recarga = max(0, self.recarga - delta_tempo)
+
         controles = self.controles
 
         delta_x = teclas[controles.direita] - teclas[controles.esquerda]
@@ -43,8 +51,26 @@ class Player:
         self.retangulo.center = (round(self.posicao.x), round(self.posicao.y))
 
     def collect(self, tipo):
+        if (tipo != 'moeda' and self.arma is not None):
+            return False
         self.contadores[tipo] += 1
+        if (tipo != 'moeda'):
+            self.arma, self.usos = tipo, COMBATE.usos_arma
         return True
+
+    def usar_arma(self):
+        #Autoriza e gasta um ataque
+        if (self.arma is None or self.recarga > 0):
+            return None
+        tipo = self.arma
+        self.recarga = COMBATE.recarga
+        self.usos -= 1
+        if (self.usos == 0):
+            self.arma = None
+        return tipo
+
+    def receber_dano(self):
+        self.vida = max(0, self.vida - COMBATE.dano)
 
     def draw(self, superficie):
         pygame.draw.rect(superficie, self.cor, self.retangulo)

@@ -17,6 +17,11 @@ class HUD:
             self.text(superficie, f'Moedas: {jogador.contadores["moeda"]}', (x, 52), CORES.dourado)
             self.text(superficie, f'Espadas: {jogador.contadores["espada"]}', (x + 135, 52), CORES.prateado)
             self.text(superficie, f'Arcos: {jogador.contadores["arco"]}', (x + 280, 52), CORES.marrom)
+            if jogador.arma:
+                arma = f'{jogador.arma} ({jogador.usos})'
+            else:
+                arma = '-'
+            self.text(superficie, f'Vida: {jogador.vida} Arma: {arma}', (x, 68), CORES.texto)
 
         tempo = max(0, int(tempo_restante))
         texto_tempo = f'TEMPO: {tempo // 60:02d}:{tempo % 60:02d}'

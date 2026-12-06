@@ -4,6 +4,7 @@ from arena import Arena
 from player import Player
 from collectible import ItemManager
 from hud import HUD
+from weapon import Combat
 
 
 class Game:
@@ -14,6 +15,7 @@ class Game:
             Player(2, self.arena.posicoes_iniciais[1], CORES.azul, CONTROLES["SETAS"], (-1, 0)),
         ]
         self.itens = ItemManager(self.arena, self.jogadores)
+        self.combate = Combat()
         self.painel = HUD(fontes)
         # self.audio = audio
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
@@ -32,7 +34,31 @@ class Game:
 
         self.resultado = (vencedor, 'tempo')
 
-    def update(self, delta_tempo, teclas):
+    def encerrar_por_eliminacao(self):
+        vida_1 = self.jogadores[0].vida
+        vida_2 = self.jogadores[1].vida
+
+        if vida_1 > 0 and vida_2 > 0:
+            return
+
+        if vida_1 != vida_2:
+            if vida_1 > vida_2:
+                vencedor = 1
+            else:
+                vencedor = 2
+        else:
+            moedas_1 = self.jogadores[0].contadores['moeda']
+            moedas_2 = self.jogadores[1].contadores['moeda']
+            if moedas_1 > moedas_2:
+                vencedor = 1
+            elif moedas_2 > moedas_1:
+                vencedor = 2
+            else:
+                vencedor = 0
+
+            self.resultado = (vencedor, 'eliminação')
+
+    def update(self, delta_tempo, teclas, apertadas=()):
         if self.resultado is not None:
             return
 
@@ -47,6 +73,34 @@ class Game:
 
         if self.tempo_restante == 0:
             self.encerrar_por_tempo()
+            return
+
+        #Combate
+        acertos = []
+
+        jogador_1 = self.jogadores[0]
+        jogador_2 = self.jogadores[1]
+
+        #Jogador 1 ataca o jogador 2
+        if jogador_1.controles.ataque in apertadas:
+            tipo, acertou = self.combate.atacar(jogador_1, jogador_2, self.arena)
+            if acertou:
+                acertos.append(jogador_2)
+
+        #Jogador 2 acerta o jogador 1
+        if jogador_2.controles.ataque in apertadas:
+            tipo, acertou = self.combate.atacar(jogador_2, jogador_1, self.arena)
+            if acertou:
+                acertos.append(jogador_1)
+
+        acertos_flechas = self.combate.update(delta_tempo, self.arena, self.jogadores)
+        for alvo in acertos_flechas:
+            acertos.append(alvo)
+
+        acertos += self.combate.update(delta_tempo, self.arena, self.jogadores)
+        for alvo in acertos:
+            alvo.receber_dano()
+        self.encerrar_por_eliminacao()
 
     def draw(self, superficie):
         superficie.fill(CORES.fundo)
@@ -55,5 +109,7 @@ class Game:
 
         for jogador in self.jogadores:
             jogador.draw(superficie)
+
+        self.combate.draw(superficie)
             
         self.painel.draw(superficie, self.jogadores, self.tempo_restante)

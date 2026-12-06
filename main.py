@@ -22,8 +22,12 @@ class App:
     def run(self):
         while self.estado != 'sair':
             delta_tempo = min(self.relogio.tick(TELA.fps) / 1000, TELA.dt_maximo)
+            apertadas = set()
             
             for evento in pygame.event.get():
+                if evento.type == pygame.KEYDOWN and self.estado == 'jogo':
+                    apertadas.add(evento.key)
+
                 if evento.type == pygame.QUIT:
                     self.estado = 'sair'
                 
@@ -57,7 +61,7 @@ class App:
             if self.estado == 'menu':
                 self.menu.formato(self.janela)
             elif self.estado == 'jogo':
-                self.jogo.update(delta_tempo, pygame.key.get_pressed())
+                self.jogo.update(delta_tempo, pygame.key.get_pressed(), apertadas)
                 self.jogo.draw(self.janela)
             elif self.estado == 'pausa':
                 self.jogo.draw(self.janela)       
