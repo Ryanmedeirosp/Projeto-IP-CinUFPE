@@ -7,8 +7,8 @@ from hud import HUD
 
 
 class Game:
-    def __init__(self, fontes, audio):
-        self.arena = Arena()
+    def __init__(self, fontes, audio=None, arena=None):
+        self.arena = arena if arena is not None else Arena()
         self.jogadores = [
             Player(1, self.arena.posicoes_iniciais[0], CORES.vermelho, CONTROLES["WASD"], (1, 0)),
             Player(2, self.arena.posicoes_iniciais[1], CORES.azul, CONTROLES["SETAS"], (-1, 0)),
@@ -52,6 +52,8 @@ class Game:
         superficie.fill(CORES.fundo)
         self.arena.draw(superficie)
         self.itens.draw(superficie)
+
         for jogador in self.jogadores:
             jogador.draw(superficie)
+            
         self.painel.draw(superficie, self.jogadores, self.tempo_restante)

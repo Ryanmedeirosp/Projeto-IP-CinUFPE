@@ -23,5 +23,5 @@ class HUD:
         self.text(superficie, texto_tempo, (340, 15), CORES.texto, 'media')
         
         pygame.draw.line(superficie, (65, 68, 75), (30, 88), (930, 88), 1)
-        self.text(superficie, 'CHECKPOINT 1  |  R: reiniciar  |  ESC: sair', (30, 665))
+        self.text(superficie, 'ESC: Pause', (30, 665))
         self.text(superficie, 'Moeda: círculo amarelo   Espada: retângulo cinza   Arco: círculo marrom', (30, 691), (170, 175, 185))
