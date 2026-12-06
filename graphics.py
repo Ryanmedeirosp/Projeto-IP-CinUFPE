@@ -7,7 +7,6 @@ porque convert_alpha() depende do formato da tela.
 from functools import lru_cache
 from pathlib import Path
 import pygame
-from settings import CORES
 
 PASTA_ASSETS = Path(__file__).resolve().parent / 'assets'
 LIMITE_CACHE_TEXTO = 256

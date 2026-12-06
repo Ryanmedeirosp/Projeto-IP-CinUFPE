@@ -5,6 +5,9 @@ from player import Player
 from collectible import ItemManager
 from hud import HUD
 
+SOM_COLETA = {'moeda': 'moeda'}
+
+
 def decide_winner(jogadores, tempo_restante):
     # A partida ainda está acontecendo
     if tempo_restante > 0:
@@ -22,6 +25,7 @@ def decide_winner(jogadores, tempo_restante):
     else:
         return (0, 'tempo')
 
+
 class Game:
     def __init__(self, fontes, audio=None, arena=None):
         self.arena = arena if (arena is not None) else Arena()  # Evita reconstruir arena a cada restart
@@ -31,7 +35,7 @@ class Game:
         ]
         self.itens = ItemManager(self.arena, self.jogadores)
         self.painel = HUD(fontes)
-        # self.audio = audio
+        self.audio = audio
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
         self.tempo_restante = PARTIDA.duracao
 
@@ -43,8 +47,7 @@ class Game:
             jogador.update(delta_tempo, teclas, self.arena)
         
         for tipo in self.itens.update(delta_tempo):
-            # self.audio.tocar(tipo)
-            pass
+            if (self.audio): self.audio.tocar(SOM_COLETA.get(tipo, "pickup"))
 
         self.tempo_restante = max(0, self.tempo_restante - elapsed)
 
