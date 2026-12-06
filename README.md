@@ -75,11 +75,11 @@ Os arquivos que só têm o cabeçalho ainda não foram implementados. Alguns tê
 |---|---|
 | W A S D | Mover o jogador 1 |
 | Setas | Mover o jogador 2 |
-| _Tecla de ação (jogador 1)_ | _A definir._ Toque: ataque normal ou pegar arma. Segurar: ataque pesado. Com escudo: aparar **(planejado)** |
-| _Tecla de ação (jogador 2)_ | _A definir_ (mesma função) **(planejado)** |
-| _Teclas de escolha de classe_ | _A definir_ (3 por jogador, uma por classe) **(planejado)** |
+| _Tecla de ação (jogador 1)_ |F |
+| _Tecla de ação (jogador 2)_ |ENTER |
+
 | Fechar a janela | Sair do jogo (ESC: _a definir_) |
-| F1 | Mostrar caixas de colisão e estados (depuração) **(planejado)** |
+
 
 ---
 
