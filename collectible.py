@@ -9,7 +9,7 @@ class Collectible:
         self.tipo = tipo
         self.retangulo = pygame.Rect(0, 0, COLETAVEIS.tamanho, COLETAVEIS.tamanho)
         self.retangulo.center = posicao
-
+    
     def draw(self, superficie):
         x, y = self.retangulo.center
         if self.tipo == 'moeda':
