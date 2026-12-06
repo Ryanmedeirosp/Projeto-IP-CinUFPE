@@ -44,15 +44,20 @@ class Audio:
         
         for efeito in self.efeitos.values():
             efeito.set_volume(self.volume * SOM.fator_efeitos)
-        pygame.mixer.music.set_volume(self.volume * SOM.fator_musica)
+        pygame.mixer_music.set_volume(self.volume * SOM.fator_musica)
         
-    def musica(self, nome):
+    def musica(self, nome: str):
         # Nao toca a mesma musica e nao toca sem mixer
         if (not pygame.mixer.get_init() or self.atual == nome): return
         
+        if (nome is None):
+            pygame.mixer_music.stop()
+            self.atual = None
+            return
+        
         try:
             pygame.mixer_music.load(str(PASTA_AUDIO / ARQUIVOS_MUSICAS[nome]))
-            pygame.mixer.music.play(-1, fade_ms=500)
+            pygame.mixer_music.play(-1, fade_ms=500)
             self.atual = nome
         except (pygame.error, OSError, KeyError): pass
         

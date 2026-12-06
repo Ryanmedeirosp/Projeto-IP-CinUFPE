@@ -4,20 +4,54 @@ import pygame
 from settings import COLETAVEIS, CORES
 
 
+# FUNCOES PROVISORIAS ANTES DE ADICIONAR OS SPRITES (MUDAR FUNCOES DEPOIS)
+def desenhar_moeda(superficie, x, y): 
+    pygame.draw.circle(superficie, CORES.dourado, (x, y), 8)
+
+def desenhar_espada(superficie, x, y): 
+    pygame.draw.rect(superficie, CORES.prateado, (x - 4, y - 11, 8, 22))
+
+def desenhar_arco(superficie, x, y): 
+    pygame.draw.circle(superficie, CORES.marrom, (x, y), 9)
+
+
+
+# Tipo -> função
+DESENHOS = {
+    'moeda': desenhar_moeda,
+    'espada': desenhar_espada,
+    'arco': desenhar_arco
+}
+
+
+
 class Collectible:
     def __init__(self, tipo, posicao):
         self.tipo = tipo
         self.retangulo = pygame.Rect(0, 0, COLETAVEIS.tamanho, COLETAVEIS.tamanho)
         self.retangulo.center = posicao
+
     
     def draw(self, superficie):
-        x, y = self.retangulo.center
-        if self.tipo == 'moeda':
-            pygame.draw.circle(superficie, CORES.dourado, (x, y), 8)
-        elif self.tipo == 'espada':
-            pygame.draw.rect(superficie, CORES.prateado, (x - 4, y - 11, 8, 22))
-        else:
-            pygame.draw.circle(superficie, CORES.marrom, (x, y), 9)
+        x, y  = self.retangulo.center
+        DESENHOS[self.tipo](superficie, x, y)
+
+
+
+class Intervalo:
+    def __init__(self, duracao):
+        self.duracao = duracao
+        self.tempo = 0.0
+        
+        
+    def passou(self, delta_tempo):
+        self.tempo += delta_tempo
+        if (self.tempo < self.duracao):
+            return False
+        
+        self.tempo -= self.duracao
+        return True
+
 
 
 class ItemManager:
@@ -25,51 +59,65 @@ class ItemManager:
         self.arena = arena
         self.jogadores = jogadores
         self.itens = []
-        self.tempo_moedas = 0.0
-        self.tempo_armas = 0.0
-        for _ in range(COLETAVEIS.moedas.iniciais):
-            self.spawn('moeda')
-        self.spawn('espada')
-        self.spawn('arco')
+        self.cronometro = {
+            "moedas": Intervalo(COLETAVEIS.moedas.intervalo_spawn),
+            "armas" : Intervalo(COLETAVEIS.armas.intervalo_spawn)
+        }
+        
+        for _ in range(COLETAVEIS.moedas.iniciais): self._spawn('moeda')
+        for tipo in COLETAVEIS.armas.tipos: self._spawn(tipo)
 
-    def spawn(self, tipo):
+
+    def _spawn(self, tipo):
         posicao = self.arena.free_position(self.jogadores, self.itens)
-        if posicao is not None:
+        if posicao is not None: 
             self.itens.append(Collectible(tipo, posicao))
 
-    def contar(self, tipo):
+
+    def _contar(self, tipo):
         return sum(item.tipo == tipo for item in self.itens)
+    
+    
+    def _contar_armas(self):
+        return sum(item.tipo in COLETAVEIS.armas.tipos for item in self.itens)
 
-    def gerar_itens(self, delta_tempo):
-        self.tempo_moedas += delta_tempo
-        self.tempo_armas += delta_tempo
 
-        if (self.tempo_moedas >= COLETAVEIS.moedas.intervalo_spawn):
-            self.tempo_moedas -= COLETAVEIS.moedas.intervalo_spawn
-            if (self.contar('moeda') < COLETAVEIS.moedas.maximo): self.spawn('moeda')
+    def _gerar_itens(self, delta_tempo):
+        moeda_pronta = self.cronometro["moedas"].passou(delta_tempo)
+        arma_pronta  = self.cronometro["armas"].passou(delta_tempo)
 
-        if (self.tempo_armas >= COLETAVEIS.armas.intervalo_spawn):
-            self.tempo_armas -= COLETAVEIS.armas.intervalo_spawn
-            if (len(self.itens) - self.contar('moeda') < COLETAVEIS.armas.maximo): self.spawn(random.choice(('espada', 'arco')))
+        if (moeda_pronta and self._contar("moeda") < COLETAVEIS.moedas.maximo):
+            self._spawn("moeda")
+            
+        if (arma_pronta and self._contar_armas() < COLETAVEIS.armas.maximo):
+            self._spawn(random.choice((COLETAVEIS.armas.tipos)))
 
-    def coletar(self):
+
+    def _quem_coleta(self, item):
+        
+        candidatos = [jogador for jogador in self.jogadores if jogador.retangulo.colliderect(item.retangulo)]
+        if (not candidatos): 
+            return None
+        # Escolhe um aleatorio caso ocorra um empate
+        random.shuffle(candidatos)
+        return min(candidatos, key=lambda jogador: jogador.posicao.distance_squared_to(item.retangulo.center))
+
+
+    def _coletar(self):
         coletados = []
         for item in self.itens[:]:
-            candidatos = [jogador for jogador in self.jogadores if jogador.retangulo.colliderect(item.retangulo)]
-            if (not candidatos): continue
-            # Se ambos encostarem no mesmo frame, apenas um coleta
-            random.shuffle(candidatos)
-            vencedor = min(candidatos, key=lambda jogador: jogador.posicao.distance_squared_to(item.retangulo.center))
-            if (vencedor.collect(item.tipo)):
+            jogador = self._quem_coleta(item)
+            if (jogador is not None and jogador.collect(item.tipo)):
                 self.itens.remove(item)
                 coletados.append(item.tipo)
         return coletados
 
+
     # Update retorna o que foi coletado
     def update(self, delta_tempo):
-        self.gerar_itens(delta_tempo)
-        return self.coletar()
+        self._gerar_itens(delta_tempo)
+        return self._coletar()
+
 
     def draw(self, superficie):
-        for item in self.itens:
-            item.draw(superficie)
+        for item in self.itens: item.draw(superficie)

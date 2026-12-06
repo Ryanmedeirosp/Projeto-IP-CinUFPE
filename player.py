@@ -12,7 +12,6 @@ class Player:
         self.retangulo = pygame.Rect(0, 0, JOGADOR.tamanho, JOGADOR.tamanho)
         self.retangulo.center = posicao
         self.direcao = pygame.Vector2(direcao)
-        # Coletaveis
         self.contadores = {tipo: 0 for tipo in COLETAVEIS.tipos}
 
     def update(self, delta_tempo, teclas, arena):
