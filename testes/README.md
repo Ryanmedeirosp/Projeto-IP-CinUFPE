@@ -1,18 +1,22 @@
-# testes/
+# Testes (`testes/`)
 
-Testes simples, escritos com `unittest`, para conferir que as regras do jogo continuam certas depois de cada mudança. Eles não abrem a janela do jogo (usam o driver de vídeo `dummy` do SDL).
+Os testes automatizados usam `unittest` e ficam separados dos módulos do jogo.
 
-| Arquivo | O que testa | Dono |
-|---|---|---|
-| `test_arena.py` | Matriz da arena, validação do PNG, `clear_line`, `free_position` e o cache de `load_sprite` | Ryan |
+## Arquivos presentes no pacote de referência
 
-## Como escrever um teste
-- Uma função por caso, com nome que diz o que é testado (`test_parede_bloqueia_linha`).
-- Cada função monta a situação, chama a função testada e confere o resultado.
+| Arquivo | Escopo |
+|---|---|
+| `test_arena.py` | Validações relacionadas à matriz, mapa e recursos da arena. |
+| `test_game.py` | Testes isolados das regras de encerramento e decisão de vencedor. |
 
-## Como rodar
-A partir da raiz do projeto:
+A divisão de responsabilidades da apostila incentiva cada integrante a escrever e executar testes para seu módulo. A tabela acima descreve os arquivos presentes no pacote, não atribui autoria individual de cada teste.
 
-```
+## Executar todos os testes
+
+Na raiz do projeto:
+
+```bash
 python -m unittest discover -s testes
 ```
+
+Registrar no README principal ou no histórico de desenvolvimento a quantidade e o resultado dos testes somente após executá-los na versão correspondente do código.

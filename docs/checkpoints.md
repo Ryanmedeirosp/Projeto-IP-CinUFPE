@@ -1,54 +1,61 @@
 # Checkpoints
 
-**Antes** de cada checkpoint, o grupo precisa atualizar a aba "Checkpoints" da planilha da disciplina com:
-o que foi feito desde o último checkpoint, os próximos passos e as dificuldades encontradas.
+Use este arquivo como rascunho para registrar a evolução do projeto e depois transferir as informações necessárias para a planilha da disciplina.
 
-Usem este arquivo como rascunho/histórico: preencham aqui e copiem para a planilha.
-Quem não preencher a planilha ou faltar ao checkpoint perde pontos em "Evolução e Desenvolvimento do Projeto".
-
-> Todos os membros precisam estar presentes nos checkpoints (presencial e no Discord).
+**Orientação:** preencher com fatos observáveis. Separar o que já foi implementado do que continua planejado ou depende de outro integrante.
 
 ---
 
-## Checkpoint 1 — DD/MM
+## Checkpoint 1 — data a confirmar
 
 **Presentes:**
+- A preencher.
 
 **O que foi feito:**
--
+- A preencher com as entregas efetivamente demonstradas.
 
 **Próximos passos:**
--
+- A preencher.
 
 **Dificuldades:**
--
+- A preencher.
 
 ---
 
-## Checkpoint 2 — DD/MM
+## Checkpoint 2 — data a confirmar
 
 **Presentes:**
+- A preencher.
 
 **O que foi feito:**
--
+- A preencher com as entregas efetivamente demonstradas.
 
 **Próximos passos:**
--
+- A preencher.
 
 **Dificuldades:**
--
+- A preencher.
 
 ---
 
-## Checkpoint 3 — DD/MM
+## Checkpoint 3 — data a confirmar
 
 **Presentes:**
+- A preencher.
 
 **O que foi feito:**
--
+- A preencher com as entregas efetivamente demonstradas.
 
 **Próximos passos:**
--
+- A preencher.
 
 **Dificuldades:**
--
+- A preencher.
+
+---
+
+## Atualizações após os checkpoints
+
+| Data | Checkpoint / reunião | Atualização realizada | Quem atualizou |
+|---|---|---|---|
+| A preencher |  |  |  |
