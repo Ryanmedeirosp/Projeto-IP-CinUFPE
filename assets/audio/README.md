@@ -1,19 +1,24 @@
-# assets/sounds/
+# Áudio (`assets/audio/`)
 
-Efeitos sonoros curtos. São um extra: o jogo funciona sem eles.
+Esta pasta contém os arquivos de áudio utilizados ou preparados para o jogo.
 
-## O que colocar aqui
-- Golpes e cargas (soco, espada, flecha).
-- Escudo (bloqueio, aparada, quebra).
-- Coleta de armas e de itens (um som diferente por tipo, se possível).
-- Fim de rodada e fim de partida.
+## Arquivos presentes no pacote de referência
 
-## Recomendações
-- Preferir `.wav` ou `.ogg` (o Pygame carrega bem os dois).
-- Sons curtos e com volume parecido entre si.
+| Arquivo | Tipo / finalidade indicada pelo nome |
+|---|---|
+| `battle_music.wav` | Música de batalha. |
+| `menu_music.wav` | Música do menu. |
+| `bow.wav` | Efeito associado ao arco. |
+| `sword.wav` | Efeito associado à espada. |
+| `coin.wav` | Efeito associado à moeda. |
+| `pickup.wav` | Efeito de coleta. |
+| `hit.wav` | Efeito de impacto. |
+| `victory.wav` | Efeito de vitória. |
+
+A presença dos arquivos não garante que todos os sons já estejam conectados a eventos do jogo. Descrever a integração funcional somente depois de testá-la na versão atual.
 
 ## Créditos
 
-| Arquivo | Autor / site | Licença |
+| Arquivo / conjunto | Autoria / origem | Licença ou observação |
 |---|---|---|
-| | | |
+| Arquivos WAV listados acima | A confirmar com os responsáveis pelos assets. | Completar antes da entrega final. |

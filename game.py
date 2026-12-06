@@ -6,6 +6,26 @@ from collectible import ItemManager
 from hud import HUD
 from weapon import Combat
 
+SOM_COLETA = {'moeda': 'moeda'}
+
+
+def decide_winner(jogadores, tempo_restante):
+    # A partida ainda está acontecendo
+    if tempo_restante > 0:
+        return None
+
+    moedas_jogador_1 = jogadores[0].contadores['moeda']
+    moedas_jogador_2 = jogadores[1].contadores['moeda']
+
+    if moedas_jogador_1 > moedas_jogador_2:
+        return (1, 'tempo')
+
+    elif moedas_jogador_2 > moedas_jogador_1:
+        return (2, 'tempo')
+
+    else:
+        return (0, 'tempo')
+
 
 class Game:
     def __init__(self, fontes, audio=None, arena=None):
@@ -17,22 +37,9 @@ class Game:
         self.itens = ItemManager(self.arena, self.jogadores)
         self.combate = Combat()
         self.painel = HUD(fontes)
-        # self.audio = audio
+        self.audio = audio
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
         self.tempo_restante = PARTIDA.duracao
-
-    def encerrar_por_tempo(self):
-        moedas_jogador_1 = self.jogadores[0].contadores['moeda']
-        moedas_jogador_2 = self.jogadores[1].contadores['moeda']
-
-        if moedas_jogador_1 > moedas_jogador_2:
-            vencedor = 1
-        elif moedas_jogador_2 > moedas_jogador_1:
-            vencedor = 2
-        else:
-            vencedor = 0
-
-        self.resultado = (vencedor, 'tempo')
 
     def encerrar_por_eliminacao(self):
         vida_1 = self.jogadores[0].vida
@@ -56,9 +63,9 @@ class Game:
             else:
                 vencedor = 0
 
-            self.resultado = (vencedor, 'eliminação')
+        self.resultado = (vencedor, 'eliminação')
 
-    def update(self, delta_tempo, teclas, apertadas=()):
+    def update(self, delta_tempo, teclas, elapsed, apertadas=()):
         if self.resultado is not None:
             return
 
@@ -66,13 +73,12 @@ class Game:
             jogador.update(delta_tempo, teclas, self.arena)
         
         for tipo in self.itens.update(delta_tempo):
-            # self.audio.tocar(tipo)
-            pass
+            if (self.audio): self.audio.tocar(SOM_COLETA.get(tipo, "pickup"))
 
-        self.tempo_restante = max(0, self.tempo_restante - delta_tempo)
+        self.tempo_restante = max(0, self.tempo_restante - elapsed)
 
-        if self.tempo_restante == 0:
-            self.encerrar_por_tempo()
+        self.resultado = decide_winner(self.jogadores, self.tempo_restante)
+        if self.resultado is not None:
             return
 
         #Combate
@@ -97,7 +103,6 @@ class Game:
         for alvo in acertos_flechas:
             acertos.append(alvo)
 
-        acertos += self.combate.update(delta_tempo, self.arena, self.jogadores)
         for alvo in acertos:
             alvo.receber_dano()
         self.encerrar_por_eliminacao()
@@ -109,7 +114,7 @@ class Game:
 
         for jogador in self.jogadores:
             jogador.draw(superficie)
-
-        self.combate.draw(superficie)
             
+        self.combate.draw(superficie)
+
         self.painel.draw(superficie, self.jogadores, self.tempo_restante)

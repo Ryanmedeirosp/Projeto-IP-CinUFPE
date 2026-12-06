@@ -1,22 +1,11 @@
-# assets/images/
+# Imagens (`assets/images/`)
 
-Imagens usadas no jogo. Hoje existe só o fundo de teste: os jogadores são desenhados por código (círculos). A arte própria é opcional e entra no fim do projeto.
+Pasta reservada para imagens e sprites utilizados na interface ou durante a partida.
 
-## O que colocar aqui
-- **Cenário**: o fundo da arena (`fundo_teste.png` por enquanto).
-- **Personagens**: sprites do Guerreiro, do Arqueiro e do Tanque, se o grupo usar arte própria.
-- **Armas e flechas**: punhos, espada, escudo, arco e flechas.
-- **Coletáveis**: uma imagem para cada tipo (coração vermelho, coração verde, bônus de velocidade e poção).
-- **Interface**: ícones dos contadores, das barras e dos estados (atordoamento, imunidade).
+No ZIP de referência desta revisão, esta pasta contém apenas este arquivo README. Portanto, não documentar sprites de personagens, armas ou coletáveis como recursos já integrados enquanto eles não estiverem presentes e sendo utilizados pelo jogo.
 
-## Recomendações
-- Formato `.png` (aceita transparência).
-- Manter os tamanhos coerentes com o raio do jogador (`RAIO_JOGADOR`) e com as dimensões da janela, definidos em `configuracao.py`.
-- Se houver animações, criar subpastas por personagem (por exemplo, `images/guerreiro/`).
+Quando forem adicionados arquivos, atualizar a tabela:
 
-## Créditos
-Liste abaixo a origem e a licença de cada imagem que não foi feita pelo grupo:
-
-| Arquivo | Autor / site | Licença |
-|---|---|---|
-| | | |
+| Arquivo | Uso no jogo | Autoria / origem | Licença |
+|---|---|---|---|
+| A preencher | A preencher | A preencher | A preencher |
