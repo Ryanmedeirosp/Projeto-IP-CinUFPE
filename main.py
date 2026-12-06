@@ -22,7 +22,8 @@ class App:
 
     def run(self):
         while self.estado != 'sair':
-            delta_tempo = min(self.relogio.tick(TELA.fps) / 1000, TELA.dt_maximo)
+            elapsed = self.relogio.tick(TELA.fps) / 1000
+            delta_tempo = min(elapsed, TELA.dt_maximo)
             
             for evento in pygame.event.get():
                 if evento.type == pygame.QUIT:
@@ -73,7 +74,7 @@ class App:
                 self.menu.formato(self.janela)
 
             elif self.estado == 'jogo':
-                self.jogo.update(delta_tempo, pygame.key.get_pressed())
+                self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed)
 
                 if self.jogo.resultado is not None:
                     vencedor, motivo = self.jogo.resultado

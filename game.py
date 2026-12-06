@@ -35,7 +35,7 @@ class Game:
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
         self.tempo_restante = PARTIDA.duracao
 
-    def update(self, delta_tempo, teclas):
+    def update(self, delta_tempo, teclas, elapsed):
         if self.resultado is not None:
             return
 
@@ -46,7 +46,7 @@ class Game:
             # self.audio.tocar(tipo)
             pass
 
-        self.tempo_restante = max(0, self.tempo_restante - delta_tempo)
+        self.tempo_restante = max(0, self.tempo_restante - elapsed)
 
         self.resultado = decide_winner(self.jogadores, self.tempo_restante)
 
