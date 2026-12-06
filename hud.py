@@ -28,6 +28,12 @@ class HUD:
             posicao = (x + i * PAINEL.espaco_contador, PAINEL.y_contadores)
             text(superficie, self.fontes['pequena'], f'{rotulo}: {jogador.contadores[tipo]}', cor, posicao)
 
+        if jogador.arma:
+            arma = f'{jogador.arma} ({jogador.usos})'
+        else:
+            arma = '-'
+        text(superficie, self.fontes['pequena'], f'Vida: {jogador.vida} Arma: {arma}', CORES.texto, (x, PAINEL.y_vida))
+
     def _desenhar_rodape(self, superficie):
         # A linha vai de uma ponta a outra da arena
         fim_x = ARENA.x + ARENA.colunas * ARENA.tamanho_celula
