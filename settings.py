@@ -7,7 +7,7 @@ class ConfigTela:
     largura: int = 960
     altura: int = 720
     fps: int = 60
-    dt_maximo: float = 0.05   
+    dt_maximo: float = 0.05
     resolucoes: tuple = ((960, 720), (800, 600), (1024, 768), (1280, 960))
 
 
@@ -24,8 +24,8 @@ class ConfigArena:
 
 @dataclass(frozen=True)
 class ConfigJogador:
-    velocidade: int = 190     # px/s
-    tamanho: int = 24         # px
+    velocidade: int = 190
+    tamanho: int = 24
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,11 @@ class ConfigArmas:
     intervalo_spawn: float = 5.0
     maximo: int = 4
     tipos: tuple = ('espada', 'arco')
-    
+
+
+@dataclass(frozen=True)
+class ConfigPartida:
+    duracao: float = 60.0
 
 
 @dataclass(frozen=True)
@@ -61,8 +65,8 @@ class ConfigColetaveis:
 class ConfigSom:
     volume_inicial: float = 0.5
     passo_volume: float = 0.1
-    fator_musica: float = 0.55    # volume 0.5 -> música 0.275
-    fator_efeitos: float = 0.8    # volume 0.5 -> efeitos 0.4
+    fator_musica: float = 0.55
+    fator_efeitos: float = 0.8
 
 
 @dataclass(frozen=True)
@@ -76,7 +80,6 @@ class Cores:
     chao: tuple = (40, 43, 49)
     parede: tuple = (120, 126, 137)
     texto: tuple = (233, 235, 239)
-    # Menus
     painel: tuple = (17, 19, 22)
     borda_painel: tuple = (111, 91, 55)
     botao: tuple = (53, 49, 43)
@@ -93,13 +96,15 @@ class Controles:
     direita: int
 
 
-# Instâncias usadas pelo resto do código
+# Instâncias utilizadas pelo restante do projeto
 TELA = ConfigTela()
 ARENA = ConfigArena()
 JOGADOR = ConfigJogador()
 COLETAVEIS = ConfigColetaveis()
+PARTIDA = ConfigPartida()
 SOM = ConfigSom()
 CORES = Cores()
+
 CONTROLES = {
     "WASD": Controles(pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d),
     "SETAS": Controles(pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT),
