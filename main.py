@@ -80,10 +80,10 @@ class App:
             if (evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE): self._ir_para('pausa')
         else: self._executar_acao(self.telas[self.estado].tratar_evento(evento))
 
-    def _atualizar(self, delta_tempo):
+    def _atualizar(self, delta_tempo, elapsed):
         if (self.estado != 'jogo'): return
 
-        self.jogo.update(delta_tempo, pygame.key.get_pressed())
+        self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed)
         if (self.jogo.resultado is not None): self._terminar_partida()
 
     def _desenhar(self):
@@ -92,11 +92,12 @@ class App:
 
     def run(self):
         while (self.estado != 'sair'):
-            delta_tempo = min(self.relogio.tick(TELA.fps) / 1000, TELA.dt_maximo)
+            elapsed = self.relogio.tick(TELA.fps) / 1000
+            delta_tempo = min(elapsed, TELA.dt_maximo)
             for evento in pygame.event.get(): self._tratar_evento(evento)
 
             if (self.estado == 'sair'): break
-            self._atualizar(delta_tempo)
+            self._atualizar(delta_tempo, elapsed)
             self._desenhar()
             pygame.display.flip()
         pygame.quit()

@@ -8,6 +8,24 @@ from hud import HUD
 SOM_COLETA = {'moeda': 'moeda'}
 
 
+def decide_winner(jogadores, tempo_restante):
+    # A partida ainda está acontecendo
+    if tempo_restante > 0:
+        return None
+
+    moedas_jogador_1 = jogadores[0].contadores['moeda']
+    moedas_jogador_2 = jogadores[1].contadores['moeda']
+
+    if moedas_jogador_1 > moedas_jogador_2:
+        return (1, 'tempo')
+
+    elif moedas_jogador_2 > moedas_jogador_1:
+        return (2, 'tempo')
+
+    else:
+        return (0, 'tempo')
+
+
 class Game:
     def __init__(self, fontes, audio=None, arena=None):
         self.arena = arena if (arena is not None) else Arena()  # Evita reconstruir arena a cada restart
@@ -21,18 +39,7 @@ class Game:
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
         self.tempo_restante = PARTIDA.duracao
 
-    def encerrar_por_tempo(self):
-        moedas1, moedas2 = (jogador.contadores["moeda"] for jogador in self.jogadores)
-        
-        if moedas1 > moedas2: vencedor = 1 
-        
-        elif moedas2 > moedas1: vencedor = 2
-       
-        else: vencedor = 0
-
-        self.resultado = (vencedor, 'tempo')
-
-    def update(self, delta_tempo, teclas):
+    def update(self, delta_tempo, teclas, elapsed):
         if self.resultado is not None:
             return
 
@@ -42,10 +49,9 @@ class Game:
         for tipo in self.itens.update(delta_tempo):
             if (self.audio): self.audio.tocar(SOM_COLETA.get(tipo, "pickup"))
 
-        self.tempo_restante = max(0, self.tempo_restante - delta_tempo)
+        self.tempo_restante = max(0, self.tempo_restante - elapsed)
 
-        if self.tempo_restante == 0:
-            self.encerrar_por_tempo()
+        self.resultado = decide_winner(self.jogadores, self.tempo_restante)
 
     def draw(self, superficie):
         superficie.fill(CORES.fundo)

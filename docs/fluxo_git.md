@@ -1,38 +1,50 @@
 # Fluxo de trabalho com Git
 
-O repositório no GitHub é **obrigatório** na entrega, e o histórico de commits mostra a evolução do projeto (critério de avaliação). Sugestão do enunciado: **uma branch para cada feature, pull requests e reuniões de merge**.
+O Git e o GitHub são usados para manter o histórico do projeto e permitir o trabalho paralelo da equipe.
 
-## Branches
-- `main`: só código que funciona. Ninguém faz commit direto nela.
-- Uma branch por tarefa, criada a partir da `main` atualizada:
-  - `feature/jogador-movimento`
-  - `feature/contador-coletaveis`
-  - `feature/interface-barras`
-  - `fix/colisao-borda`
-  - `docs/relatorio`
+## Regras gerais
 
-## Passo a passo de uma tarefa
-1. Atualizar a main: `git checkout main` e `git pull`
-2. Criar a branch: `git checkout -b feature/nome-da-tarefa`
-3. Fazer commits pequenos enquanto trabalha.
-4. Enviar: `git push -u origin feature/nome-da-tarefa`
-5. Abrir um **Pull Request** no GitHub para a `main`.
-6. Outro integrante revisa e testa; depois faz o merge.
+- `main` deve receber alterações integradas e revisadas; evitar commits diretos nela.
+- Trabalhar em branches específicas para cada funcionalidade ou correção.
+- Antes de abrir um pull request, atualizar a branch com as alterações relevantes da base e resolver conflitos com cuidado.
+- Solicitar revisão de outro integrante.
+- Não alterar simultaneamente o mesmo arquivo em branches diferentes sem combinar previamente com a pessoa responsável.
+- Não usar operações destrutivas (`reset --hard`, force push ou descarte de alterações) sem autorização e compreensão do impacto.
 
-## Mensagens de commit
-Formato: `tipo: descrição curta no imperativo`
+## Fluxo recomendado
 
-| Tipo | Quando usar |
-|---|---|
-| `feat` | Nova funcionalidade (`feat: adiciona coração verde`) |
-| `fix` | Correção de bug (`fix: impede jogador de sair da tela`) |
-| `docs` | Documentação (`docs: adiciona prints ao README`) |
-| `refactor` | Reorganização sem mudar comportamento |
-| `chore` | Configuração, dependências, `.gitignore` |
-| `assets` | Imagens, sons e músicas |
+1. Atualizar a branch-base acordada pela equipe.
+2. Criar ou mudar para a branch da tarefa.
+3. Implementar uma alteração pequena e coerente.
+4. Executar os testes relevantes.
+5. Conferir `git status` e revisar o diff.
+6. Fazer commit com mensagem clara.
+7. Enviar a branch ao GitHub.
+8. Abrir pull request para a branch-base definida pela equipe.
+9. Pedir revisão e só então realizar o merge.
 
-## Padrão de nomes no código
-- Arquivos e funções: `snake_case` (`contador_coletaveis.py`, `aplicar_golpe`).
-- Classes: `PascalCase` (`ContadorColetaveis`).
-- Constantes: `MAIUSCULAS` (`LARGURA`, `VELOCIDADE_JOGADOR`).
-- Sem espaços nem acentos em nomes de arquivo.
+> A branch-base e o destino do pull request devem seguir o acordo atual da equipe. Não presumir que toda tarefa deve ser aberta diretamente para `main` se o grupo estiver usando uma branch de integração.
+
+## Padrão de nomes e commits
+
+Exemplos de prefixos:
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `feat` | Nova funcionalidade | `feat: integra projéteis` |
+| `fix` | Correção de comportamento | `fix: corrige contagem do tempo` |
+| `docs` | Documentação | `docs: atualiza divisão de tarefas` |
+| `refactor` | Reorganização sem mudar o comportamento | `refactor: separa lógica da arena` |
+| `test` | Inclusão ou ajuste de testes | `test: adiciona casos de empate` |
+| `chore` | Configuração e manutenção | `chore: atualiza dependências` |
+
+## Convenções de código
+
+- Arquivos e funções: `snake_case`.
+- Classes: `PascalCase`.
+- Constantes: nomes em maiúsculas.
+- Evitar espaços e acentos em nomes de arquivos.
+
+## Registro de exceções ao fluxo
+
+Se a equipe adotar uma branch de integração, um fluxo diferente de revisão ou uma convenção específica para a entrega, registrar aqui a decisão e a data.

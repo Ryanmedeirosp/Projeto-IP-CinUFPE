@@ -1,21 +1,20 @@
-# assets/
+# Recursos externos (`assets/`)
 
-Aqui ficam **todos os arquivos externos** do jogo (imagens, sons, músicas e fontes). Nenhum código Python entra nesta pasta.
+Esta pasta contém os arquivos externos utilizados pelo jogo. O código Python fica nos módulos da raiz do projeto.
 
-Separar os arquivos do código permite trocar uma imagem ou um som sem mexer na lógica do jogo.
-
-| Pasta | O que guardar |
+| Pasta | Conteúdo atual / finalidade |
 |---|---|
-| `images/` | Fundo, sprites dos personagens e das armas, coletáveis, ícones da interface |
-| `sounds/` | Efeitos sonoros curtos (golpes, coleta, fim de rodada) |
-| `music/` | Músicas de fundo (menu, partida, tela final) |
-| `fonts/` | Fontes `.ttf`/`.otf` usadas na interface e nos menus |
+| `audio/` | Músicas e efeitos sonoros em WAV. |
+| `fonts/` | Espaço reservado para fontes externas; não há arquivo de fonte no pacote de referência. |
+| `images/` | Espaço reservado para sprites e imagens; o diretório contém apenas o README no pacote de referência. |
+| `maps/` | Matriz textual `arena.txt` e imagem gerada `arena.png`. |
 
-## Como o jogo carrega os arquivos
-- Os caminhos das pastas ficam definidos em `configuracao.py` (`PASTA_IMAGENS`, `PASTA_SONS`, `PASTA_MUSICAS`), nunca escritos direto no código.
-- As imagens são carregadas por `carregar_imagem(nome)`, em `utils/assets.py`. Se o arquivo não existir, a função devolve um quadrado magenta e o jogo continua rodando sem a arte.
+## Geração do mapa
 
-## Regras
-- Nomes em minúsculo, sem espaços e sem acentos, em português (`coracao_vermelho.png`, não `Coração Vermelho.png`).
-- Use apenas arquivos livres de direitos autorais ou criados pelo grupo. Anote a fonte e a licença de cada arquivo baixado no README da pasta correspondente.
-- Sons, músicas e arte própria são extras: o jogo funciona sem eles (o requisito mínimo é o jogo com coletáveis e contador).
+O script `tools/generate_assets.py` gera `assets/maps/arena.png` a partir de `assets/maps/arena.txt`. A execução é opcional para jogar quando a imagem gerada já está presente.
+
+Na versão de referência, o mapa textual usa `#` para paredes e `.` para áreas livres. As dimensões e o tamanho das células são configurados em `settings.py`.
+
+## Créditos e licenças
+
+Manter os créditos de qualquer recurso de terceiros. Para recursos produzidos pela equipe ou gerados por script, registrar a origem e os responsáveis de acordo com a contribuição real.
