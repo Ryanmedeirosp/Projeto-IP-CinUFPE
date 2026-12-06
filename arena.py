@@ -19,7 +19,7 @@ ALTURA_PX  = ARENA.linhas  * ARENA.tamanho_celula
 
 
 def validar_matriz(matriz):
-    # Garante o tamano certo e só '#' e '.'
+    # Garante o tamanho certo e so '#' e '.'
     tamanho_certo = len(matriz) == ARENA.linhas and all(len(linha) == ARENA.colunas for linha in matriz)
     simbolos_certos = all(set(linha) <= {"#", "."} for linha in matriz)
     if (not (tamanho_certo and simbolos_certos)): raise ValueError("Matriz da arena inválida")
