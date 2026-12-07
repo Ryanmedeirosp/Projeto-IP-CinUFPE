@@ -51,6 +51,9 @@ class App:
         if (estado in APP.musica_por_estado):
             self.audio.musica(APP.musica_por_estado[estado]) 
 
+    def _modo_morte_subita(self):
+        self.jogo = Game(self.fontes, self.audio, self.arena, morte_subita=True)
+
     def _nova_partida(self):
         self.jogo = Game(self.fontes, self.audio, self.arena)
         self._ir_para('jogo')
@@ -86,7 +89,11 @@ class App:
         if (self.estado != 'jogo'): return
 
         self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed, self.apertadas)
-        if (self.jogo.resultado is not None): self._terminar_partida()
+        if (self.jogo.resultado is not None): 
+            if (self.jogo.resultado[0] == 0):   
+                self._modo_morte_subita() #entra no modo morte subita
+            else:
+                self._terminar_partida()
 
     def _desenhar(self):
         if (self.estado in APP.estados_com_jogo): self.jogo.draw(self.janela)   # na pausa e no resultado, a partida fica ao fundo

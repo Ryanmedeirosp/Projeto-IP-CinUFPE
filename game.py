@@ -28,7 +28,7 @@ def decide_winner(jogadores, tempo_restante):
 
 
 class Game:
-    def __init__(self, fontes, audio=None, arena=None):
+    def __init__(self, fontes, audio=None, arena=None, morte_subita=False):
         self.arena = arena if (arena is not None) else Arena()  # Evita reconstruir arena a cada restart
         self.jogadores = [
             Player(1, self.arena.posicoes_iniciais[0], CORES.vermelho, CONTROLES["WASD"], (1, 0)),
@@ -40,6 +40,10 @@ class Game:
         self.audio = audio
         self.resultado = None  # (vencedor, motivo) ; 0 = empate
         self.tempo_restante = PARTIDA.duracao
+        self.morte_subita = morte_subita
+        if(morte_subita):
+            for jogador in self.jogadores:
+                jogador.vida = 1
 
     def encerrar_por_eliminacao(self):
         vida_1 = self.jogadores[0].vida
@@ -75,11 +79,11 @@ class Game:
         for tipo in self.itens.update(delta_tempo):
             if (self.audio): self.audio.tocar(SOM_COLETA.get(tipo, "pickup"))
 
-        self.tempo_restante = max(0, self.tempo_restante - elapsed)
-
-        self.resultado = decide_winner(self.jogadores, self.tempo_restante)
-        if self.resultado is not None:
-            return
+        if(not self.morte_subita):
+            self.tempo_restante = max(0, self.tempo_restante - elapsed)
+            self.resultado = decide_winner(self.jogadores, self.tempo_restante)
+            if self.resultado is not None:
+                return
 
         #Combate
         acertos = []
@@ -123,4 +127,4 @@ class Game:
             
         self.combate.draw(superficie)
 
-        self.painel.draw(superficie, self.jogadores, self.tempo_restante)
+        self.painel.draw(superficie, self.jogadores, self.tempo_restante, self.morte_subita)
