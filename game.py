@@ -90,12 +90,16 @@ class Game:
         #Jogador 1 ataca o jogador 2
         if jogador_1.controles.ataque in apertadas:
             tipo, acertou = self.combate.atacar(jogador_1, jogador_2, self.arena)
+            if (tipo is not None and self.audio):
+                self.audio.tocar(tipo)
             if acertou:
                 acertos.append(jogador_2)
 
         #Jogador 2 acerta o jogador 1
         if jogador_2.controles.ataque in apertadas:
             tipo, acertou = self.combate.atacar(jogador_2, jogador_1, self.arena)
+            if (tipo is not None and self.audio):
+                self.audio.tocar(tipo)
             if acertou:
                 acertos.append(jogador_1)
 
@@ -105,6 +109,8 @@ class Game:
 
         for alvo in acertos:
             alvo.receber_dano()
+            if (self.audio):
+                self.audio.tocar('golpe')
         self.encerrar_por_eliminacao()
 
     def draw(self, superficie):
