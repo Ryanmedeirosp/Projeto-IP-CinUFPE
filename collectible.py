@@ -2,11 +2,13 @@
 import random
 import pygame
 from settings import COLETAVEIS, CORES
+from graphics import item_sprite
 
 
 # FUNCOES PROVISORIAS ANTES DE ADICIONAR OS SPRITES (MUDAR FUNCOES DEPOIS)
-def desenhar_moeda(superficie, x, y): 
-    pygame.draw.circle(superficie, CORES.dourado, (x, y), 8)
+def desenhar_moeda(superficie, x, y):
+    imagem_moeda = item_sprite('moeda')
+    superficie.blit(imagem_moeda, imagem_moeda.get_rect(center=(x, y)))
 
 def desenhar_espada(superficie, x, y): 
     pygame.draw.rect(superficie, CORES.prateado, (x - 4, y - 11, 8, 22))
