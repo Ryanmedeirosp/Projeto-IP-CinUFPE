@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from game import decide_winner, Game
+from main import App
 
 
 class JogadorFalso:
@@ -20,6 +21,50 @@ class JogadorComVida:
     def __init__(self, vida, moedas):
         self.vida = vida
         self.contadores = {'moeda': moedas}
+
+
+class JogadorTeste(JogadorComVida):
+    """Representa um jogador para testar o método update de Game."""
+
+    def __init__(self, vida, moedas, tecla_ataque):
+        super().__init__(vida, moedas)
+        self.controles = type('Controles', (), {'ataque': tecla_ataque})()
+
+    def update(self, delta_tempo, teclas, arena):
+        pass
+
+    def receber_dano(self):
+        self.vida = max(0, self.vida - 1)
+
+
+class ItensFalsos:
+    def update(self, delta_tempo):
+        return []
+
+
+class CombateFalso:
+    def atacar(self, atacante, alvo, arena):
+        return ('espada', True)
+
+    def update(self, delta_tempo, arena, jogadores):
+        return []
+
+
+class AplicacaoTeste(App):
+    """Representa uma aplicação simplificada para testar a integração."""
+
+    def __init__(self):
+        self.estado = 'jogo'
+        self.apertadas = set()
+        self.jogo = None
+        self.resultado_encaminhado = False
+        self.morte_subita_iniciada = False
+
+    def _terminar_partida(self):
+        self.resultado_encaminhado = True
+
+    def _modo_morte_subita(self):
+        self.morte_subita_iniciada = True
 
 
 class TestDecideWinner(unittest.TestCase):
@@ -116,46 +161,77 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
 
         self.assertIsNone(jogo.resultado)
 
-
-    def test_update_encerra_partida_quando_ataque_elimina_jogador(self):
-        class JogadorTeste:
-            def __init__(self, vida, tecla_ataque):
-                self.vida = vida
-                self.contadores = {'moeda': 0}
-                self.controles = type('Controles', (), {'ataque': tecla_ataque})()
-
-            def update(self, delta_tempo, teclas, arena):
-                pass
-
-            def receber_dano(self):
-                self.vida = max(0, self.vida - 1)
-
-
-        class ItensFalsos:
-            def update(self, delta_tempo):
-                return []
-
-
-        class CombateFalso:
-            def atacar(self, atacante, alvo, arena):
-                return ('espada', True)
-
-            def update(self, delta_tempo, arena, jogadores):
-                return []
-
+    def test_update_nao_reduz_tempo_na_morte_subita(self):
         jogo = Game.__new__(Game)
-        jogo.jogadores = [JogadorTeste(vida=5, tecla_ataque='F'), JogadorTeste(vida=1, tecla_ataque='ENTER')]
+        jogo.jogadores = [JogadorTeste(1, 3, 'F'), JogadorTeste(1, 5, 'ENTER')]
         jogo.itens = ItensFalsos()
         jogo.combate = CombateFalso()
         jogo.arena = None
         jogo.audio = None
         jogo.tempo_restante = 30
+        jogo.morte_subita = True
+        jogo.resultado = None
+
+        jogo.update(1, None, 1)
+
+        self.assertEqual(jogo.tempo_restante, 30)
+
+    def test_update_jogador_vence_morte_subita_ao_eliminar_adversario(self):
+        jogo = Game.__new__(Game)
+        jogo.jogadores = [JogadorTeste(1, 0, 'F'), JogadorTeste(1, 0, 'ENTER')]
+        jogo.itens = ItensFalsos()
+        jogo.combate = CombateFalso()
+        jogo.arena = None
+        jogo.audio = None
+        jogo.tempo_restante = 30
+        jogo.morte_subita = True
         jogo.resultado = None
 
         jogo.update(0.016, None, 0.016, {'F'})
 
         self.assertEqual(jogo.jogadores[1].vida, 0)
         self.assertEqual(jogo.resultado, (1, 'eliminação'))
+
+    def test_update_encerra_partida_quando_ataque_elimina_jogador(self):
+        jogo = Game.__new__(Game)
+        jogo.jogadores = [JogadorTeste(5, 0, 'F'), JogadorTeste(1, 0, 'ENTER')]
+        jogo.itens = ItensFalsos()
+        jogo.combate = CombateFalso()
+        jogo.arena = None
+        jogo.audio = None
+        jogo.tempo_restante = 30
+        jogo.morte_subita = False
+        jogo.resultado = None
+
+        jogo.update(0.016, None, 0.016, {'F'})
+
+        self.assertEqual(jogo.jogadores[1].vida, 0)
+        self.assertEqual(jogo.resultado, (1, 'eliminação'))
+
+
+class TestIntegracaoMorteSubita(unittest.TestCase):
+
+    def test_vitoria_na_morte_subita_encaminha_para_resultado(self):
+        class JogoFalso:
+            resultado = (1, 'eliminação')
+
+            def update(self, delta_tempo, teclas, elapsed, apertadas):
+                pass
+
+        app = AplicacaoTeste()
+        app.jogo = JogoFalso()
+
+        import pygame
+        get_pressed_original = pygame.key.get_pressed
+        pygame.key.get_pressed = lambda: None
+
+        try:
+            app._atualizar(0.016, 0.016)
+        finally:
+            pygame.key.get_pressed = get_pressed_original
+
+        self.assertTrue(app.resultado_encaminhado)
+        self.assertFalse(app.morte_subita_iniciada)
 
 
 if __name__ == '__main__':
