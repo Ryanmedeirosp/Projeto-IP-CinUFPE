@@ -117,5 +117,46 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
         self.assertIsNone(jogo.resultado)
 
 
+    def test_update_encerra_partida_quando_ataque_elimina_jogador(self):
+        class JogadorTeste:
+            def __init__(self, vida, tecla_ataque):
+                self.vida = vida
+                self.contadores = {'moeda': 0}
+                self.controles = type('Controles', (), {'ataque': tecla_ataque})()
+
+            def update(self, delta_tempo, teclas, arena):
+                pass
+
+            def receber_dano(self):
+                self.vida = max(0, self.vida - 1)
+
+
+        class ItensFalsos:
+            def update(self, delta_tempo):
+                return []
+
+
+        class CombateFalso:
+            def atacar(self, atacante, alvo, arena):
+                return ('espada', True)
+
+            def update(self, delta_tempo, arena, jogadores):
+                return []
+
+        jogo = Game.__new__(Game)
+        jogo.jogadores = [JogadorTeste(vida=5, tecla_ataque='F'), JogadorTeste(vida=1, tecla_ataque='ENTER')]
+        jogo.itens = ItensFalsos()
+        jogo.combate = CombateFalso()
+        jogo.arena = None
+        jogo.audio = None
+        jogo.tempo_restante = 30
+        jogo.resultado = None
+
+        jogo.update(0.016, None, 0.016, {'F'})
+
+        self.assertEqual(jogo.jogadores[1].vida, 0)
+        self.assertEqual(jogo.resultado, (1, 'eliminação'))
+
+
 if __name__ == '__main__':
     unittest.main()
