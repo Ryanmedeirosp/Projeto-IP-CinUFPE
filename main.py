@@ -5,6 +5,7 @@ from arena import Arena
 from game import Game
 from menu import Menu, Opcao, Creditos, TelaResultado
 from audio import Audio
+from graphics import player_sprite
 
 
 class App:
@@ -13,6 +14,7 @@ class App:
         pygame.init()
         pygame.display.set_caption(APP.titulo_janela)
         self.janela = pygame.display.set_mode((TELA.largura, TELA.altura))
+        pygame.display.set_icon(player_sprite(1))
         self.relogio = pygame.time.Clock()
         self.fontes = {nome: pygame.font.Font(None, tamanho) for nome, tamanho in asdict(FONTES).items()}
 
