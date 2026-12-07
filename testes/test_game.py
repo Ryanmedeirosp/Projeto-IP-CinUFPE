@@ -150,6 +150,7 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
         jogo.arena = None
         jogo.audio = None
         jogo.tempo_restante = 30
+        jogo.morte_subita = False
         jogo.resultado = None
 
         jogo.update(0.016, None, 0.016, {'F'})
