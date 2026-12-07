@@ -54,7 +54,7 @@ class App:
             self.audio.musica(APP.musica_por_estado[estado]) 
 
     def _modo_morte_subita(self):
-        self.jogo = Game(self.fontes, self.audio, self.arena, morte_subita=True)
+        self.jogo.iniciar_morte_subita()
 
     def _nova_partida(self):
         self.jogo = Game(self.fontes, self.audio, self.arena)
@@ -92,7 +92,7 @@ class App:
 
         self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed, self.apertadas)
         if (self.jogo.resultado is not None): 
-            if (self.jogo.resultado[0] == 0):   
+            if (self.jogo.resultado == (0, 'tempo')):   
                 self._modo_morte_subita() #entra no modo morte subita
             else:
                 self._terminar_partida()
