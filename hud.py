@@ -13,11 +13,14 @@ class HUD:
     def __init__(self, fontes):
         self.fontes = fontes
 
-    def draw(self, superficie, jogadores, tempo_restante):
+    def draw(self, superficie, jogadores, tempo_restante, morte_subita=False):
         for jogador, x in zip(jogadores, PAINEL.colunas_x): 
             self._desenhar_jogador(superficie, jogador, x)
 
-        text(superficie, self.fontes['media'], f'TEMPO: {formatar_tempo(tempo_restante)}', CORES.texto, PAINEL.posicao_tempo)
+        if(morte_subita):
+            text(superficie, self.fontes['media'], 'MORTE SÚBITA!', CORES.vermelho, PAINEL.posicao_tempo)
+        else:
+            text(superficie, self.fontes['media'], f'TEMPO: {formatar_tempo(tempo_restante)}', CORES.texto, PAINEL.posicao_tempo)
         self._desenhar_rodape(superficie)
 
     def _desenhar_jogador(self, superficie, jogador, x):
