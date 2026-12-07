@@ -10,11 +10,13 @@ def desenhar_moeda(superficie, x, y):
     imagem_moeda = item_sprite('moeda')
     superficie.blit(imagem_moeda, imagem_moeda.get_rect(center=(x, y)))
 
-def desenhar_espada(superficie, x, y): 
-    pygame.draw.rect(superficie, CORES.prateado, (x - 4, y - 11, 8, 22))
+def desenhar_espada(superficie, x, y):
+    imagem_espada = pygame.transform.scale(item_sprite('espada'), (COLETAVEIS.tamanho, COLETAVEIS.tamanho))
+    superficie.blit(imagem_espada, imagem_espada.get_rect(center=(x, y)))
 
-def desenhar_arco(superficie, x, y): 
-    pygame.draw.circle(superficie, CORES.marrom, (x, y), 9)
+def desenhar_arco(superficie, x, y):
+    imagem_arco = pygame.transform.scale(item_sprite('arco'), (COLETAVEIS.tamanho, COLETAVEIS.tamanho))
+    superficie.blit(imagem_arco, imagem_arco.get_rect(center=(x, y)))
 
 
 
