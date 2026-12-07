@@ -21,6 +21,7 @@ class App:
         self.opcao_volume = Opcao(self._rotulo_volume(), 'volume_ciclo', esquerda='volume_menos', direita='volume_mais')
         self.telas = self._criar_telas()
         self.jogo = Game(self.fontes, self.audio, self.arena)
+        self.apertadas = set()   # teclas apertadas neste quadro (os ataques usam)
         self.estado = 'menu'   # menu, opcoes, creditos, jogo, pausa, resultado ou sair
         self._ir_para('menu')
 
@@ -78,12 +79,13 @@ class App:
         if (evento.type == pygame.QUIT): self.estado = 'sair'
         elif (self.estado == 'jogo'):
             if (evento.type == pygame.KEYDOWN and evento.key == pygame.K_ESCAPE): self._ir_para('pausa')
+            elif (evento.type == pygame.KEYDOWN): self.apertadas.add(evento.key)
         else: self._executar_acao(self.telas[self.estado].tratar_evento(evento))
 
     def _atualizar(self, delta_tempo, elapsed):
         if (self.estado != 'jogo'): return
 
-        self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed)
+        self.jogo.update(delta_tempo, pygame.key.get_pressed(), elapsed, self.apertadas)
         if (self.jogo.resultado is not None): self._terminar_partida()
 
     def _desenhar(self):
@@ -94,6 +96,7 @@ class App:
         while (self.estado != 'sair'):
             elapsed = self.relogio.tick(TELA.fps) / 1000
             delta_tempo = min(elapsed, TELA.dt_maximo)
+            self.apertadas.clear()
             for evento in pygame.event.get(): self._tratar_evento(evento)
 
             if (self.estado == 'sair'): break

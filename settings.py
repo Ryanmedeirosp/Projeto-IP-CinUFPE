@@ -109,6 +109,20 @@ class Controles:
     baixo: int
     esquerda: int
     direita: int
+    ataque: int
+
+
+@dataclass(frozen=True)
+class ConfigCombate:
+    vida_max: int = 6
+    dano: int = 1
+    recarga: float = 1.0
+    usos_arma: int = 3
+    alcance_espada: int = 58
+    cos_cone: float = 0.6428 #Cone de 100 graus no qual a espada atacará
+    duracao_golpe: float = 0.16
+    velocidade_flecha: int = 420
+    duracao_flecha: float = 1.4
 
 
 @dataclass(frozen=True)
@@ -137,6 +151,7 @@ class ConfigPainel:
     posicao_tempo: tuple = (340, 15)
     y_titulo: int = 14
     y_contadores: int = 52
+    y_vida: int = 68
     y_linha: int = 88
     y_dica: int = 665
     y_legenda: int = 691
@@ -177,7 +192,7 @@ class ConfigResultado:
     distancia_primeiro_contador: int = 40
     passo_placar: int = 32               # distância vertical entre os contadores
     desvio_colunas: int = 200            # distância das duas colunas do placar até o centro da tela
-    motivos: dict = field(default_factory=lambda: {'tempo': 'Fim do tempo'})   # motivo de Game.resultado -> texto
+    motivos: dict = field(default_factory=lambda: {'tempo': 'Fim do tempo', 'eliminação': 'Eliminação'})   # motivo de Game.resultado -> texto
 
 
 @dataclass(frozen=True)
@@ -219,8 +234,9 @@ MENUS = ConfigMenus()
 TECLAS = ConfigTeclasMenu()
 RESULTADO = ConfigResultado()
 CREDITOS = ConfigCreditos()
+COMBATE = ConfigCombate()
 
 CONTROLES = {
-    "WASD": Controles(pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d),
-    "SETAS": Controles(pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT),
+    "WASD": Controles(pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d, pygame.K_f),
+    "SETAS": Controles(pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT, pygame.K_RETURN),
 }
