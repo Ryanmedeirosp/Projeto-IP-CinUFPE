@@ -8,35 +8,35 @@ Este README é o **relatório do projeto**, reunindo informações sobre seu des
 
 ## 🎯 Sobre o projeto
 
-**AssaCIn's Creed** é um jogo competitivo local em 2D, com visão superior (*top-down*), desenvolvido em Python utilizando a biblioteca Pygame. O jogo permite que dois jogadores disputem uma partida simultaneamente, compartilhando o mesmo teclado e utilizando controles independentes.
+**AssaCIn's Creed** é um jogo competitivo local em 2D, com visão superior (*top-down*), desenvolvido em Python utilizando a biblioteca Pygame. Dois jogadores disputam uma partida simultaneamente, compartilhando o mesmo teclado e utilizando controles independentes.
 
-A partida acontece em uma arena composta por corredores, paredes e áreas livres. Durante o confronto, os jogadores precisam explorar o cenário e coletar diferentes tipos de itens que aparecem periodicamente pelo mapa.
+A partida acontece em uma arena composta por corredores, paredes e áreas livres. Durante o confronto, os jogadores exploram o cenário, coletam moedas e armas e tentam superar o adversário.
 
 O sistema de coletáveis contempla três tipos de objetos: moedas, espadas e arcos. Cada jogador possui contadores individuais para acompanhar a quantidade de cada item coletado, exibidos na interface durante a partida.
 
-A versão atual concentra-se na movimentação dos jogadores, na exploração da arena e na coleta de recursos. O sistema de combate com armas, incluindo a utilização de espada e arco, faz parte do escopo planejado e ainda precisa ser implementado e integrado.
+O combate permite utilizar duas armas: a espada, que realiza ataques próximos ao jogador, e o arco, que dispara projéteis na direção para a qual o personagem está apontando. Os ataques podem atingir o adversário e reduzir sua vida. As flechas também são interrompidas quando encontram paredes da arena.
 
-**Objetivo do jogador:** coletar o maior número possível de moedas antes do término do cronômetro. Ao final da partida, vence quem tiver coletado mais moedas; caso os dois jogadores tenham a mesma quantidade, o resultado é um empate.
+**Objetivo do jogador:** coletar o maior número possível de moedas e utilizar as armas para derrotar o adversário. Se o tempo terminar, vence quem tiver coletado mais moedas. Se um jogador perder toda a vida antes disso, o outro vence; em caso de empate na vida, a quantidade de moedas determina o resultado.
 
 ### Estado atual
 
 O projeto possui uma aplicação funcional com menu principal, opções de volume, créditos, partida, pausa e tela de resultado. A navegação entre essas telas permite iniciar uma partida, interrompê-la, reiniciá-la ou retornar ao menu principal.
 
-Durante a partida, dois jogadores se movimentam simultaneamente pela arena, utilizando WASD e as setas do teclado. A movimentação considera o tempo decorrido entre os quadros (*delta time*), normaliza o deslocamento diagonal e verifica colisões com as paredes do cenário. Os testes de colisão dos eixos horizontal e vertical são realizados separadamente, permitindo que os personagens deslizem pelos obstáculos quando possível.
+Durante a partida, dois jogadores se movimentam simultaneamente pela arena, utilizando WASD e as setas do teclado. Os ataques são acionados pela tecla F para o jogador 1 e Enter para o jogador 2. A movimentação considera o tempo decorrido entre os quadros (*delta time*), normaliza o deslocamento diagonal e verifica colisões com as paredes do cenário.
 
 A arena utiliza uma matriz de células para representar paredes e áreas livres, acompanhada de uma imagem correspondente ao mapa. Essa separação permite utilizar a matriz para verificar colisões e a imagem para representar visualmente o cenário. O sistema também identifica posições válidas para o surgimento dos itens, mantendo uma distância mínima dos jogadores e dos demais coletáveis.
 
-O sistema de coletáveis contempla moedas, espadas e arcos. Alguns itens já aparecem inicialmente no cenário, enquanto outros são gerados periodicamente. A coleta acontece por meio do contato entre o jogador e o objeto, atualizando o contador individual correspondente.
+O sistema de coletáveis contempla moedas, espadas e arcos. Alguns itens aparecem inicialmente no cenário, enquanto outros são gerados periodicamente. A coleta acontece por meio do contato entre o jogador e o objeto, atualizando o contador individual correspondente. Um jogador que já possui uma arma não pode coletar outra até deixar de estar equipado.
 
-A interface HUD apresenta os nomes dos jogadores, seus controles, a quantidade coletada de cada tipo de item e o cronômetro da partida. Os jogadores ainda são representados por retângulos coloridos, enquanto os coletáveis utilizam formas geométricas provisórias.
+O sistema de combate é integrado à lógica da partida. Cada jogador possui uma quantidade de vida e pode utilizar a arma coletada por um número limitado de ataques. Existe também um intervalo de recarga entre os ataques. A espada realiza golpes em um cone à frente do personagem, considerando o alcance e a existência de paredes entre os jogadores. O arco dispara flechas que percorrem o cenário e podem atingir o adversário, desde que não sejam bloqueadas por obstáculos.
 
-A partida possui duração de 60 segundos. Quando o cronômetro chega a zero, a função `decide_winner()` compara a quantidade de moedas coletadas pelos jogadores e determina o vencedor ou um empate. O resultado é apresentado em uma tela própria, que permite iniciar uma nova partida ou retornar ao menu principal.
+A interface HUD apresenta os nomes dos jogadores, seus controles, a quantidade coletada de cada tipo de item, a vida atual, a arma equipada e o número de utilizações restantes, além do cronômetro da partida.
 
-O projeto também possui um sistema de áudio integrado à aplicação. Ele permite controlar o volume, reproduzir músicas de fundo de acordo com a tela atual e executar efeitos sonoros associados à coleta de itens e ao encerramento da partida.
+A partida possui duração de 60 segundos. Quando o cronômetro chega a zero, a função `decide_winner()` compara a quantidade de moedas coletadas pelos jogadores e determina o vencedor ou um empate. Caso um jogador perca toda a vida, o método `encerrar_por_eliminacao()` determina o resultado considerando a vida restante e, em caso de igualdade, a quantidade de moedas. O resultado é apresentado em uma tela própria, que permite iniciar uma nova partida ou retornar ao menu principal.
 
-Os parâmetros do jogo, incluindo dimensões da janela, velocidade dos jogadores, duração da partida, configurações de geração dos coletáveis, cores e volume, estão centralizados em `settings.py`.
+O projeto também possui um sistema de áudio integrado à aplicação. Ele permite controlar o volume, reproduzir músicas de fundo de acordo com a tela atual e executar efeitos sonoros associados à coleta de itens, aos ataques, aos golpes recebidos e ao encerramento da partida.
 
-O sistema de combate com armas, o gerenciamento de projéteis e os ataques que afetam os jogadores ainda estão pendentes de implementação e integração nesta versão.
+Os parâmetros do jogo, incluindo dimensões da janela, velocidade dos jogadores, duração da partida, configurações de geração dos coletáveis, vida, dano, alcance dos ataques, velocidade dos projéteis, cores e volume, estão centralizados em `settings.py`.
 
 ### Requisitos mínimos (obrigatórios)
 
@@ -49,7 +49,7 @@ O projeto contempla os requisitos mínimos definidos para a atividade:
 - [x] Código estruturado com **Orientação a Objetos**.
 - [x] Desenvolvido exclusivamente em **Python**.
 
-> Os requisitos acima correspondem às funcionalidades presentes na versão da branch de desenvolvimento. Os recursos adicionais planejados devem ser diferenciados daqueles efetivamente implementados.
+Os requisitos acima correspondem às funcionalidades presentes na versão integrada do projeto. Recursos adicionais devem ser descritos de acordo com sua implementação efetiva.
 
 ---
 
@@ -68,40 +68,74 @@ O projeto contempla os requisitos mínimos definidos para a atividade:
 
 ## ▶️ Como executar
 
-1. Ter o **Python 3.10 ou superior** instalado.
-2. Clonar o repositório:
+### Requisitos
+
+- Python 3.10 ou superior instalado.
+- Git instalado para clonar o repositório.
+
+### Instalação
+
+1. Clone o repositório e entre na pasta do projeto:
 
    ```bash
    git clone https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE.git
    cd Projeto-IP-CinUFPE
    ```
 
-3. (Opcional) Criar e ativar um ambiente virtual:
+2. Verifique a versão do Python:
+
+   ```bash
+   python --version
+   ```
+
+3. (Opcional) Crie um ambiente virtual para isolar as dependências do projeto:
 
    ```bash
    python -m venv .venv
-   .venv\Scripts\activate      # Windows
-   source .venv/bin/activate   # Linux / Mac
    ```
 
-4. Instalar as dependências:
+   Para ativá-lo no Windows (PowerShell):
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   No Linux ou macOS:
 
    ```bash
-   pip install -r requirements.txt
+   source .venv/bin/activate
    ```
 
-5. Executar o jogo:
+4. Instale as dependências:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+5. Execute o jogo:
 
    ```bash
    python main.py
    ```
 
+### Testes automatizados
+
+Para executar os testes automatizados do projeto, utilize:
+
+```bash
+python -m unittest discover -s testes -v
+```
+
+Os testes utilizam o módulo `unittest`, disponível na biblioteca padrão do Python.
+
 ### Controles
 
 | Tecla | Ação |
 |---|---|
-| W A S D | Movimentar o jogador 1 |
-| Setas | Movimentar o jogador 2 |
+| W / A / S / D | Movimentar o jogador 1 |
+| Setas direcionais | Movimentar o jogador 2 |
+| F | Atacar com o jogador 1 |
+| ENTER | Atacar com o jogador 2 |
 | ESC | Abrir o menu de pausa durante a partida |
 | ↑ / ↓ ou W / S | Navegar pelas opções dos menus |
 | ENTER ou ESPAÇO | Confirmar a opção selecionada |
@@ -109,17 +143,23 @@ O projeto contempla os requisitos mínimos definidos para a atividade:
 | ← / → ou A / D | Ajustar o volume na tela de opções |
 | Fechar a janela | Sair do jogo |
 
+Os controles de movimentação e navegação dos menus dependem da tela em que o jogador se encontra.
+
 ---
 
 ## 📸 Capturas de tela
 
-Adicionar aqui as capturas do jogo em funcionamento. As imagens devem ser armazenadas em [`docs/screenshots/`](docs/screenshots/).
+### Menu principal
+![Menu principal](docs/screenshots/menu.png)
 
-<!-- Exemplo:
-![Menu principal](docs/screenshots/01_menu.png)
-![Gameplay](docs/screenshots/02_gameplay.png)
-![Tela de resultado](docs/screenshots/03_resultado.png)
--->
+### Partida em andamento
+![Partida em andamento](docs/screenshots/partida.png)
+
+### Sistema de combate
+![Sistema de combate](docs/screenshots/combate.png)
+
+### Tela de resultado
+![Tela de resultado](docs/screenshots/resultado.png)
 
 ---
 
@@ -133,10 +173,10 @@ Os identificadores de classes, funções e variáveis seguem os nomes utilizados
 
 A estrutura atual separa os arquivos de código dos recursos externos, testes, documentação e ferramentas auxiliares.
 
-```txt
+```text
 Projeto-IP-CinUFPE/
-├── assets/                      # Recursos externos do jogo
-│   ├── audio/                   # Músicas e efeitos sonoros
+├── assets/                         # Recursos externos utilizados pelo jogo
+│   ├── audio/                      # Músicas e efeitos sonoros
 │   │   ├── README.md
 │   │   ├── battle_music.wav
 │   │   ├── bow.wav
@@ -146,17 +186,18 @@ Projeto-IP-CinUFPE/
 │   │   ├── pickup.wav
 │   │   ├── sword.wav
 │   │   └── victory.wav
-│   ├── fonts/                   # Fontes externas
+│   ├── fonts/                      # Organização dos arquivos de fontes
 │   │   └── README.md
-│   ├── images/                  # Imagens e sprites
+│   ├── images/                     # Organização dos recursos visuais
 │   │   └── README.md
-│   ├── maps/                    # Recursos da arena
+│   ├── maps/                       # Arquivos da arena
 │   │   ├── README.md
 │   │   ├── arena.png
 │   │   └── arena.txt
 │   └── README.md
-├── docs/                        # Documentação do projeto
-│   ├── screenshots/             # Capturas de tela
+│
+├── docs/                           # Documentação e acompanhamento do projeto
+│   ├── screenshots/                # Organização das capturas de tela
 │   │   └── README.md
 │   ├── README.md
 │   ├── apresentacao.md
@@ -164,55 +205,84 @@ Projeto-IP-CinUFPE/
 │   ├── decisoes.md
 │   ├── divisao_tarefas.md
 │   └── fluxo_git.md
-├── testes/                      # Testes automatizados
+│
+├── testes/                         # Testes automatizados
 │   ├── README.md
-│   ├── test_arena.py            # Testes da arena e dos recursos gráficos
-│   └── test_game.py             # Testes das regras de encerramento
-├── tools/                       # Ferramentas auxiliares
-│   └── generate_assets.py       # Geração da imagem da arena
-├── arena.py                     # Mapa, paredes, colisões e posições livres
-├── audio.py                     # Reprodução de músicas e efeitos sonoros
-├── collectible.py               # Coletáveis, geração e coleta de itens
-├── game.py                      # Integração dos sistemas e regras da partida
-├── graphics.py                  # Carregamento e gerenciamento de recursos gráficos
-├── hud.py                       # Interface durante a partida
-├── main.py                      # Aplicação principal e fluxo entre telas
-├── menu.py                      # Menus, opções, créditos e resultado
-├── player.py                    # Jogadores e movimentação
-├── settings.py                  # Configurações gerais do jogo
-├── requirements.txt             # Dependências do projeto
-└── README.md                    # Este relatório
+│   ├── test_arena.py
+│   └── test_game.py
+│
+├── tools/                          # Ferramentas auxiliares de desenvolvimento
+│   └── generate_assets.py
+│
+├── arena.py                        # Representação da arena e tratamento de colisões
+├── audio.py                        # Carregamento e reprodução de músicas e efeitos
+├── collectible.py                  # Criação, geração e coleta de itens
+├── game.py                         # Integração das regras e sistemas da partida
+├── graphics.py                     # Recursos e operações gráficas auxiliares
+├── hud.py                          # Interface durante a partida
+├── main.py                         # Ponto de entrada e gerenciamento dos estados do jogo
+├── menu.py                         # Menus, opções, créditos e tela de resultado
+├── player.py                       # Estado, movimentação e ações dos jogadores
+├── projectile.py                   # Comportamento e colisões dos projéteis
+├── settings.py                      # Configurações centralizadas do jogo
+├── weapon.py                        # Sistema de combate e gerenciamento dos ataques
+├── requirements.txt                # Dependências necessárias para executar o projeto
+├── .gitignore                      # Arquivos e pastas ignorados pelo Git
+└── README.md                       # Apresentação e documentação principal
 ```
+
+#### Organização dos módulos
+
+- **`main.py`**: inicializa o Pygame e coordena os estados da aplicação, como menu, partida, pausa e resultado.
+- **`game.py`**: integra os elementos da partida, atualiza os sistemas e aplica as condições de encerramento.
+- **`arena.py`**: representa o mapa, identifica obstáculos e auxilia no tratamento de colisões.
+- **`player.py`**: mantém os atributos dos jogadores e implementa movimentação, coleta e estado de combate.
+- **`collectible.py`**: gerencia a geração e a coleta de moedas e armas.
+- **`weapon.py`**: implementa a lógica dos ataques e o gerenciamento do combate.
+- **`projectile.py`**: representa os projéteis, atualizando seu movimento e verificando colisões.
+- **`hud.py`**: apresenta informações da partida, como vida, moedas, armas e tempo restante.
+- **`menu.py`**: implementa as telas de menu, opções, créditos e resultado.
+- **`audio.py`**: centraliza a reprodução de músicas e efeitos sonoros.
+- **`graphics.py`**: reúne operações gráficas auxiliares utilizadas pelo jogo.
+- **`settings.py`**: concentra configurações de tela, arena, jogadores, combate, áudio, interface e menus.
+- **`tools/generate_assets.py`**: reúne a ferramenta auxiliar de geração de recursos.
+- **`testes/`**: contém os testes automatizados dos sistemas de arena e partida.
+- **`docs/`**: reúne os documentos de apresentação, decisões, checkpoints, fluxo de Git e divisão de tarefas.
+- **`assets/`**: organiza os recursos externos, separados em áudio, imagens, fontes e mapas.
 
 As pastas `assets/fonts/` e `assets/images/` estão reservadas para recursos gráficos adicionais. Na versão atual, os jogadores e os coletáveis ainda utilizam representações geométricas provisórias. A imagem da arena é gerada a partir da matriz textual presente em `assets/maps/arena.txt`.
 
 ### Responsabilidade dos módulos
 
-- **`main.py` — Aplicação:** contém a classe `App`, responsável por inicializar o Pygame, criar a janela, configurar as fontes, instanciar os sistemas necessários, gerenciar os eventos e controlar o ciclo principal da aplicação. Também coordena a navegação entre menu, opções, créditos, partida, pausa e resultado.
+- **`main.py` — Aplicação:** contém a classe `App`, responsável por inicializar o Pygame, criar a janela, configurar as fontes, instanciar os sistemas necessários, gerenciar os eventos e controlar o ciclo principal da aplicação. Também coordena a navegação entre os estados de menu, opções, créditos, partida, pausa e resultado.
 
-- **`game.py` — Partida:** contém a classe `Game`, responsável por integrar os jogadores, a arena, os coletáveis e a HUD. Atualiza os elementos da partida, controla o temporizador e utiliza a função `decide_winner()` para determinar o resultado ao término do tempo.
+- **`game.py` — Integração da partida:** contém a classe `Game`, responsável por integrar os jogadores, a arena, os coletáveis, o sistema de combate e a HUD. Atualiza os elementos da partida, controla o temporizador, processa os ataques e aplica as condições de encerramento. Também contém a função `decide_winner()`, utilizada para determinar o resultado quando o tempo se esgota.
 
-- **`player.py` — Jogadores:** contém a classe `Player`, responsável pelos dados individuais dos jogadores, incluindo posição, direção, controles, retângulo de colisão e contadores de coletáveis. Também implementa a movimentação, a normalização diagonal e a verificação de colisões com a arena.
+- **`arena.py` — Arena e colisões:** contém a classe `Arena`, responsável por carregar a representação visual do mapa e interpretar sua matriz textual. Gerencia as paredes, identifica posições livres, verifica colisões e disponibiliza verificações de linha livre entre dois pontos, utilizadas pelo sistema de combate.
 
-- **`arena.py` — Arena:** contém a classe `Arena`, responsável por carregar a imagem e interpretar a matriz do mapa. Armazena as paredes e posições livres, verifica colisões e identifica posições válidas para o surgimento dos coletáveis.
+- **`player.py` — Jogadores:** contém a classe `Player`, responsável pelos dados individuais dos jogadores, incluindo posição, direção, controles, vida, arma equipada e contadores de coletáveis. Implementa a movimentação, a normalização diagonal, a verificação de colisões com a arena, a coleta de itens, o uso de armas e o recebimento de dano.
 
-- **`collectible.py` — Coletáveis:** reúne as classes `Collectible`, `Intervalo` e `ItemManager`. São responsáveis pela representação dos objetos, controle dos intervalos de geração, aparecimento periódico dos itens e identificação do jogador que realiza a coleta.
+- **`collectible.py` — Coletáveis:** reúne as classes `Collectible`, `Intervalo` e `ItemManager`, responsáveis pela representação dos objetos, controle dos intervalos de geração, aparecimento periódico de moedas e armas e identificação do jogador que realiza a coleta.
 
-- **`hud.py` — Interface da partida:** contém a classe `HUD`, responsável por desenhar as informações dos jogadores, os contadores individuais de coletáveis, o cronômetro e as instruções apresentadas durante a partida.
+- **`weapon.py` — Sistema de combate:** contém a classe `Combat`, responsável por processar os ataques dos jogadores. Implementa a verificação de alcance, direção e obstáculos nos golpes de espada, instancia projéteis para ataques com arco e atualiza os efeitos visuais dos golpes e os projéteis ativos. A aplicação do dano aos jogadores é responsabilidade de `game.py`.
+
+- **`projectile.py` — Projéteis:** contém a classe `Projectile`, que representa as flechas disparadas pelos jogadores. Controla sua direção, posição e tempo de vida, além de atualizar seu deslocamento e verificar colisões com paredes e com o jogador adversário.
+
+- **`hud.py` — Interface da partida:** contém a classe `HUD`, responsável por desenhar as informações dos jogadores, os contadores individuais de coletáveis, a vida, a arma equipada, seus usos disponíveis, o cronômetro e as instruções apresentadas durante a partida.
 
 - **`menu.py` — Telas e menus:** reúne as classes `Tela`, `Menu`, `Opcao`, `TelaResultado` e `Creditos`, responsáveis pela apresentação das telas, navegação por teclado e mouse, seleção de opções, pausa e exibição do resultado.
 
-- **`audio.py` — Áudio:** contém a classe `Audio`, responsável por carregar e reproduzir músicas e efeitos sonoros. Também controla o volume geral e os níveis de volume da música e dos efeitos.
+- **`audio.py` — Sistema de áudio:** contém a classe `Audio`, responsável por carregar e reproduzir músicas e efeitos sonoros. Também controla o volume geral e os níveis de volume da música e dos efeitos.
 
 - **`graphics.py` — Recursos gráficos:** reúne funções auxiliares para carregar imagens, armazenar recursos em cache, renderizar textos e obter referências a sprites de jogadores, itens e elementos da interface.
 
-- **`settings.py` — Configurações:** centraliza os parâmetros da aplicação em classes de configuração, incluindo dimensões da janela, arena, jogadores, coletáveis, cores, áudio, fontes, menus, interface e telas de resultado.
+- **`settings.py` — Configurações:** centraliza os parâmetros da aplicação em classes de configuração, incluindo dimensões da janela, arena, jogadores, coletáveis, combate, cores, áudio, fontes, menus, interface e telas de resultado.
 
 - **`tools/generate_assets.py` — Geração de recursos:** script auxiliar que gera a imagem PNG da arena a partir da matriz textual `assets/maps/arena.txt`, mantendo o alinhamento entre a representação visual e as colisões.
 
 ### Convenções entre módulos
 
-- Os objetos que possuem atualização ao longo da partida utilizam métodos como `update(delta_tempo)`, enquanto os elementos visuais possuem métodos como `draw(superficie)`.
+- Os objetos que possuem atualização ao longo da partida utilizam métodos como `update(...)`, enquanto os elementos visuais possuem métodos como `draw(superficie)`. Os parâmetros variam conforme as necessidades de cada módulo.
 - A classe `App` coordena os estados da aplicação, enquanto a classe `Game` concentra a lógica e a integração dos sistemas utilizados durante uma partida.
 - A movimentação dos jogadores utiliza o tempo entre quadros, representado por `delta_tempo`, para calcular os deslocamentos em pixels por segundo.
 - O valor de `delta_tempo` utilizado nas atualizações é limitado a `0.05` segundo, evitando deslocamentos excessivos em quadros muito lentos.
@@ -220,6 +290,9 @@ As pastas `assets/fonts/` e `assets/images/` estão reservadas para recursos gr�
 - A movimentação diagonal é normalizada para impedir que o jogador se desloque mais rapidamente ao pressionar duas direções simultaneamente.
 - Os testes de colisão horizontal e vertical são realizados separadamente, permitindo que o jogador deslize pelas paredes quando somente um dos eixos apresenta colisão.
 - As configurações compartilhadas entre módulos ficam centralizadas em `settings.py`, reduzindo a repetição de valores e facilitando alterações nos parâmetros do jogo.
+- O módulo `weapon.py`, por meio da classe `Combat`, processa os ataques, verifica as condições de acerto e gerencia os projéteis e efeitos visuais do combate.
+- O módulo `projectile.py` representa individualmente as flechas disparadas pelos jogadores, controlando seu deslocamento, tempo de vida e colisões com paredes e adversários.
+- A aplicação do dano aos jogadores é realizada por `game.py`, que integra os resultados do sistema de combate e atualiza as condições de encerramento da partida.
 - Os módulos possuem responsabilidades específicas, permitindo que sejam desenvolvidos e testados separadamente antes de sua integração.
 
 ### Diagrama de classes
@@ -233,6 +306,8 @@ classDiagram
     class ItemManager
     class Collectible
     class Intervalo
+    class Combat
+    class Projectile
     class HUD
     class Audio
     class Tela
@@ -242,18 +317,27 @@ classDiagram
     class Creditos
 
     App --> Game
+    App --> Arena
     App --> Menu
     App --> TelaResultado
     App --> Creditos
     App --> Audio
 
     Game --> Arena
-    Game --> Player
+    Game --> Player : 2 jogadores
     Game --> ItemManager
+    Game --> Combat
     Game --> HUD
+    Game --> Audio
 
     ItemManager --> Collectible
     ItemManager --> Intervalo
+
+    Combat --> Projectile
+    Combat --> Player
+    Combat --> Arena
+
+    Player --> Arena
 
     Menu --|> Tela
     TelaResultado --|> Menu
@@ -261,9 +345,9 @@ classDiagram
     Menu --> Opcao
 ```
 
-O diagrama representa as principais relações entre as classes presentes na versão atual. A classe `App` coordena a aplicação e a navegação entre as telas, enquanto `Game` integra os sistemas utilizados durante a partida.
+O diagrama representa as principais relações entre as classes presentes na implementação atual. A classe `App` coordena a aplicação e a navegação entre as telas, enquanto `Game` integra os sistemas utilizados durante a partida.
 
-O sistema de combate e o gerenciamento de projéteis ainda não estão representados, pois não fazem parte da implementação integrada nesta versão.
+O sistema de combate é representado pelas classes `Combat` e `Projectile`. A primeira processa os ataques e gerencia os projéteis ativos, enquanto a segunda representa individualmente as flechas disparadas pelos jogadores.
 
 ---
 
@@ -287,7 +371,7 @@ A equipe dividiu o desenvolvimento em módulos, de acordo com as responsabilidad
 |---|---|---|
 | Daniel Barros | `player.py`, `hud.py` | Movimentação e estados dos jogadores, além das informações e dos elementos apresentados na interface HUD |
 | Ryan Medeiros | `arena.py`, `graphics.py` | Construção da arena, matriz de colisão, posições livres, carregamento e cache de recursos gráficos e testes relacionados |
-| Pedro Arthur | `weapon.py`, `projectile.py` (previstos) | Desenvolvimento do sistema de combate, armas, projéteis, direção dos ataques e verificações de colisão |
+| Pedro Arthur | `weapon.py`, `projectile.py` | Desenvolvimento do sistema de combate, implementação das armas, gerenciamento dos ataques, projéteis e verificações de colisão |
 | Davi Ferro | `collectible.py`, `settings.py` | Geração e coleta de itens, contadores, configurações e parâmetros do jogo |
 | Tiago Leal | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos e gerenciamento de músicas e efeitos sonoros |
 | Lucas Rangel | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento |

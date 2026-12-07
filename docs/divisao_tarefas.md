@@ -12,12 +12,12 @@ A divisão apresentada é uma referência de trabalho, não uma afirmação de q
 |---|---|---|---|---|
 | Daniel Barros | `dsbl2` | `player.py`, `hud.py` | Movimentação e estados dos jogadores; informações, contadores e interface exibidos durante a partida. | Em andamento — os módulos estão presentes na branch, mas Daniel ainda indicou que faria ajustes. A revisão final deve considerar essas alterações. |
 | Ryan Medeiros | `ryanmedeirosp` | `arena.py`, `graphics.py` | Mapa, geometria da arena, paredes, posições livres, carregamento e cache de recursos gráficos. | Implementado — a arena utiliza matriz de colisão e imagem própria. Os testes relacionados estão em `testes/test_arena.py`. |
-| Pedro Arthur | `pacszin` | `weapon.py`, `projectile.py` | Sistema de combate, armas, projéteis, direção dos ataques e verificações de colisão. | Implementado em branch separada — o combate foi integrado à `main` pelo PR #15. A incorporação à `feat/game-app` ainda precisa ser realizada. |
+| Pedro Arthur | `pacszin` | `weapon.py`, `projectile.py` | Sistema de combate, armas, projéteis, direção dos ataques e verificações de colisão. | Integrado — o combate foi incorporado à `feat/game-app` por meio do merge de `origin/main`. A implementação inclui ataques com espada e arco, projéteis e verificações de colisão. |
 | Davi Ferro | `dcf-dev` | `collectible.py`, `settings.py` | Geração e coleta de itens, contadores, parâmetros e balanceamento do jogo. | Implementado — os módulos estão presentes na branch e contemplam geração periódica, coleta e configuração dos itens. |
-| Tiago Leal | `Sttoch` | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos, configurações de áudio e reprodução de músicas e efeitos sonoros. | Implementado na versão básica — os menus e o áudio estão integrados à aplicação. Melhorias de áudio relacionadas ao combate foram incorporadas à `main` pelo PR #16 e ainda precisam ser sincronizadas. |
-| Lucas Rangel | `lucasnobre903` | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento. | Em andamento — fluxo menu → partida → resultado → reiniciar/menu implementado e testado. A função `decide_winner()` determina o resultado pelo tempo e pelas moedas. A integração do combate à branch permanece pendente. |
+| Tiago Leal | `Sttoch` | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos, configurações de áudio e reprodução de músicas e efeitos sonoros. | Integrado — menus e áudio estão presentes na aplicação. As melhorias de áudio incorporadas à main pelo PR #16 também foram sincronizadas com a feat/game-app. |
+| Lucas Rangel | `lucasnobre903` | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento. | Em andamento — fluxo menu → partida → resultado → reiniciar/menu implementado e testado. A integração do combate também foi concluída. Os 11 testes automatizados passaram, e o funcionamento geral foi validado manualmente. A revisão final e a documentação permanecem em andamento. |
 
-> **Integração entre integrantes:** a apostila também prevê apoio de Tiago a Lucas nas transições da classe `App`, em `main.py`, por meio de revisão ou programação em dupla. Para evitar conflitos, alterações simultâneas no mesmo arquivo devem ser coordenadas entre os integrantes.
+> **Integração entre integrantes:** a apostila também prevê apoio de Tiago a Lucas nas transições da classe `App`, em `main.py`, por meio de revisão ou programação em dupla. Para evitar conflitos, alterações simultâneas no mesmo arquivo devem ser coordenadas entre os integrantes. As implementações de combate e as melhorias de áudio, anteriormente desenvolvidas em branches separadas, já foram incorporadas à `feat/game-app` por meio do merge de `origin/main`.
 
 ## Trabalho complementar em `tools/generate_assets.py`
 
@@ -54,6 +54,7 @@ A existência de um arquivo não é, por si só, evidência de conclusão. A imp
 |---|---|---|
 | 06/12/2026 | Estrutura reorganizada para refletir a divisão da apostila e incluir campos de acompanhamento. | Equipe |
 | 07/12/2026 | Situações revisadas conforme a `feat/game-app`, diferenciando o combate e as melhorias de áudio já integrados à `main` daqueles ainda pendentes de sincronização. | Equipe |
+| 07/12/2026 | Combate e melhorias de áudio sincronizados com a `feat/game-app` após o merge de `origin/main`; testes automatizados e validação manual realizados. | Lucas Rangel |
 | A preencher | Revisão final das contribuições efetivamente entregues por cada integrante. | Equipe |
 
 ## Como manter este documento atualizado
