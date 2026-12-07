@@ -3,7 +3,10 @@ import random
 import pygame
 from settings import COLETAVEIS, CORES
 from graphics import item_sprite
+import math
 
+AMPLITUDE_FLUTUACAO = 4
+VELOCIDADE_FLUTUACAO = 3
 
 # FUNCOES PROVISORIAS ANTES DE ADICIONAR OS SPRITES (MUDAR FUNCOES DEPOIS)
 def desenhar_moeda(superficie, x, y):
@@ -34,10 +37,13 @@ class Collectible:
         self.tipo = tipo
         self.retangulo = pygame.Rect(0, 0, COLETAVEIS.tamanho, COLETAVEIS.tamanho)
         self.retangulo.center = posicao
+        self.fase = random.uniform(0, 2 * math.pi)
 
     
     def draw(self, superficie):
         x, y  = self.retangulo.center
+        segundos = pygame.time.get_ticks()/1000
+        y += round(math.sin(segundos*VELOCIDADE_FLUTUACAO + self.fase) * AMPLITUDE_FLUTUACAO) 
         DESENHOS[self.tipo](superficie, x, y)
 
 
