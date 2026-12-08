@@ -98,6 +98,7 @@ class Game:
         for jogador, inicio in zip(self.jogadores, self.arena.posicoes_iniciais):
             jogador.vida = 1
             jogador.recarga = 0.0
+            jogador.tempo_efeito_dano = 0.0
             jogador.posicao = pygame.Vector2(inicio)
             jogador.sincronizar_retangulo()
 

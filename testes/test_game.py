@@ -235,6 +235,7 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
             def __init__(self):
                 self.vida = 0
                 self.recarga = 5.0
+                self.tempo_efeito_dano = 0.18
                 self.posicao = None
                 self.sincronizado = False
 
@@ -266,6 +267,7 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
         for jogador in jogo.jogadores:
             self.assertEqual(jogador.vida, 1)
             self.assertEqual(jogador.recarga, 0.0)
+            self.assertEqual(jogador.tempo_efeito_dano, 0.0)
             self.assertTrue(jogador.sincronizado)
 
         self.assertEqual(tuple(jogo.jogadores[0].posicao), (10, 20))
