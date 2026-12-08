@@ -1,11 +1,13 @@
 # Imagens (`assets/images/`)
 
-Pasta reservada para imagens e sprites utilizados na interface ou durante a partida.
+Esta pasta é destinada a imagens gerais utilizadas pelo jogo que não se enquadrem nas categorias específicas de jogadores, itens ou interface.
 
-No ZIP de referência desta revisão, esta pasta contém apenas este arquivo README. Portanto, não documentar sprites de personagens, armas ou coletáveis como recursos já integrados enquanto eles não estiverem presentes e sendo utilizados pelo jogo.
+Os recursos gráficos atualmente utilizados pelo projeto estão organizados em:
 
-Quando forem adicionados arquivos, atualizar a tabela:
+- `assets/players/`: sprites dos personagens.
+- `assets/items/`: sprites dos itens e coletáveis.
+- `assets/ui/`: imagens utilizadas na interface.
 
-| Arquivo | Uso no jogo | Autoria / origem | Licença |
-|---|---|---|---|
-| A preencher | A preencher | A preencher | A preencher |
+Caso novas imagens sejam adicionadas a esta pasta, atualizar este documento com a descrição de sua finalidade e, quando aplicável, sua autoria, origem e licença.
+
+Os créditos dos recursos já documentados devem permanecer nos arquivos específicos de créditos.

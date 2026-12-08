@@ -2,22 +2,22 @@
 
 Este documento registra a **divisão de responsabilidades definida na apostila interna da equipe** e acompanha a implementação, os testes e a integração das atividades de cada integrante.
 
-A divisão apresentada é uma referência de trabalho, não uma afirmação de que todos os itens já foram concluídos. A situação de cada atividade deve refletir o que foi efetivamente implementado e integrado, considerando também as dependências entre os módulos.
+A divisão apresentada é uma referência de trabalho, não uma afirmação de que todos os itens foram concluídos. A situação de cada atividade deve refletir o que foi efetivamente implementado, testado e integrado, considerando também as dependências entre os módulos.
 
-> **Escopo deste acompanhamento:** as situações descritas abaixo consideram principalmente a branch `feat/game-app`. Alterações que já foram integradas à `main`, mas ainda não foram incorporadas a essa branch, são identificadas separadamente.
+> **Escopo deste acompanhamento:** as situações descritas abaixo consideram a versão reformulada do projeto na branch `feat/game-app`. O histórico de contribuições registra os Pull Requests efetivamente integrados ao repositório, distinguindo essas entregas de alterações presentes apenas em branches de trabalho.
 
 ## Responsabilidades por integrante
 
-| Integrante | GitHub | Módulos principais | Escopo de responsabilidade | Situação / evidência |
+| Integrante | GitHub | Módulos principais | Escopo previsto | Situação e evidências |
 |---|---|---|---|---|
-| Daniel Barros | `dsbl2` | `player.py`, `hud.py` | Movimentação e estados dos jogadores; informações, contadores e interface exibidos durante a partida. | **Concluído e integrado** — implementação dos jogadores e da HUD, incluindo vida, contadores, armas equipadas, recarga, sprites dos personagens e efeitos visuais de dano. Alterações integradas à `feat/game-app` pelo PR #20. |
+| Daniel Barros | `dsbl2` | `player.py`, `hud.py` | Movimentação e estados dos jogadores; informações, contadores e interface exibidos durante a partida. | **Concluído e integrado** — implementação dos jogadores e da HUD, incluindo vida, contadores, armas equipadas, recarga, sprites dos personagens e efeitos visuais de dano. Alterações integradas pelo PR #20 |
 | Ryan Medeiros | `ryanmedeirosp` | `arena.py`, `graphics.py` | Mapa, geometria da arena, paredes, posições livres, carregamento e cache de recursos gráficos. | **Concluído e integrado** — arena baseada em matriz de colisão, imagem do mapa, identificação de posições livres, verificações de linha livre e recursos gráficos com carregamento e cache. Testes relacionados em `testes/test_arena.py`. |
 | Pedro Arthur | `pacszin` | `weapon.py`, `projectile.py` | Sistema de combate, armas, projéteis, direção dos ataques e verificações de colisão. | **Concluído e integrado** — sistema de combate com espada e arco, gerenciamento de ataques, projéteis e verificações de alcance, direção e colisão com obstáculos e adversários. |
 | Davi Ferro | `dcf-dev` | `collectible.py`, `settings.py` | Geração e coleta de itens, contadores, parâmetros e balanceamento do jogo. | **Concluído e integrado** — geração periódica e posicionamento dos coletáveis, identificação e processamento das coletas, contadores e centralização dos parâmetros de configuração e balanceamento. |
-| Tiago Leal | `Sttoch` | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos, configurações de áudio e reprodução de músicas e efeitos sonoros. | **Concluído e integrado** — menus principal e de pausa, navegação por teclado e mouse, opções de volume, créditos, tela de resultado, reprodução de músicas e efeitos sonoros. Alterações integradas à aplicação. |
-| Lucas Rangel | `lucasnobre903` | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento. | **Concluído e validado** — integração dos sistemas, estados da aplicação, temporizador e regras de encerramento implementados. Os 27 testes automatizados passaram, e os principais cenários foram validados manualmente, incluindo as condições de empate e a Morte Súbita. Revisão final da documentação e organização do histórico de contribuições da equipe. |
+| Tiago Leal | `Sttoch` | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos, configurações de áudio e reprodução de músicas e efeitos sonoros. | **Concluído e integrado** — menus principal e de pausa, navegação por teclado e mouse, opções de volume, créditos, tela de resultado, reprodução de músicas e efeitos sonoros. |
+| Lucas Rangel | `lucasnobre903` | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento. | **Concluído e validado** — integração dos sistemas, estados da aplicação, temporizador e regras de encerramento implementados. Os 27 testes automatizados passaram, e os principais cenários foram validados manualmente, incluindo as condições de empate e a Morte Súbita. Também foram realizadas a revisão final da documentação e a organização do histórico de contribuições da equipe. |
 
-> **Integração entre integrantes:** a apostila também prevê apoio de Tiago a Lucas nas transições da classe `App`, em `main.py`, por meio de revisão ou programação em dupla. Para evitar conflitos, alterações simultâneas no mesmo arquivo devem ser coordenadas entre os integrantes. As implementações de combate e as melhorias de áudio, anteriormente desenvolvidas em branches separadas, já foram incorporadas à `feat/game-app` por meio do merge de `origin/main`.
+> **Integração entre integrantes:** a apostila prevê apoio de Tiago a Lucas nas transições da classe `App`, em `main.py`, por meio de revisão ou programação em dupla. Essa colaboração deve respeitar a divisão de responsabilidades e ser coordenada para evitar alterações simultâneas conflitantes nos mesmos arquivos.
 
 ## Trabalho complementar em `tools/generate_assets.py`
 
@@ -37,7 +37,7 @@ A geração de sprites e de recursos de áudio deve ser documentada separadament
 
 ## Entregáveis comuns a todos
 
-Cada integrante deve, conforme a apostila:
+Conforme a apostila, cada integrante deve:
 
 - Reconstruir e compreender pelo menos um método central de sua responsabilidade.
 - Escrever e executar testes para sua parte.
@@ -54,10 +54,7 @@ A tabela abaixo reúne as principais entregas realizadas e integradas ao reposit
 
 | Data | Pull Request | Entrega registrada | Responsável |
 |---|---|---|---|
-| 02/12/2026 | [PR #8](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/8) | Remoção de arquivos, módulos e testes pertencentes à estrutura antiga do jogo, que se tornaram incompatíveis após a reformulação para a Odisseia Grega. | Ryan Medeiros |
-| 02/12/2026 | [PR #8](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/8) | Implementação da arena com carregamento de imagem PNG, validação das dimensões e verificação de linha livre entre pontos (`clear_line`). | Ryan Medeiros |
-| 02/12/2026 | [PR #8](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/8) | Criação de `tools/generate_assets.py` para gerar a imagem `assets/maps/arena.png` a partir da matriz textual da arena. | Ryan Medeiros |
-| 02/12/2026 | [PR #8](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/8) | Criação de testes de aceitação para a arena e o carregamento de sprites em `testes/test_arena.py`. | Ryan Medeiros |
+| 02/12/2026 | [PR #8](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/8) | Remoção de arquivos, módulos e testes pertencentes à estrutura antiga do jogo, incompatíveis com a reformulação para a Odisseia Grega; implementação da arena com carregamento de imagem PNG, validação das dimensões e verificação de linha livre entre pontos (`clear_line`); criação de `tools/generate_assets.py` e de testes de aceitação em `testes/test_arena.py`. | Ryan Medeiros |
 | 03/12/2026 | [PR #9](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/9) | Conversão de `settings.py` para dataclasses imutáveis e atualização dos módulos dependentes para utilizar a nova estrutura de configurações. Preparação dos parâmetros e recursos iniciais de áudio. | Tiago Leal |
 | 03/12/2026 | [PR #10](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/10) | Implementação do menu principal e do menu de pausa, com opções para iniciar, pausar, continuar, reiniciar e sair da partida. | Davi Ferro |
 | 05/12/2026 | [PR #11](https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE/pull/11) | Aprimoramento da validação e do carregamento da arena, implementação de cache para renderização de textos e recursos gráficos, criação do gerenciador de áudio e estrutura inicial da tela de créditos. | Tiago Leal |
@@ -76,12 +73,12 @@ A tabela abaixo reúne as principais entregas realizadas e integradas ao reposit
 
 ## Como manter este documento atualizado
 
-Quando uma parte for concluída, substituir a situação genérica por uma descrição verificável, por exemplo:
+Quando uma atividade mudar de situação, atualizar sua descrição com base em evidências verificáveis. Os seguintes termos podem ser utilizados:
 
-- `Implementado`: código desenvolvido e presente na branch de trabalho acordada.
-- `Integrado`: alterações incorporadas à branch utilizada pela equipe, sem depender de uma branch separada.
-- `Testado`: testes automatizados ou demonstração manual executados; registrar quais.
-- `Pendente`: ainda não implementado ou aguardando uma dependência.
-- `Revisão necessária`: implementado, mas ainda precisa de revisão, ajustes ou integração.
+- **Implementado:** código desenvolvido e presente na branch de trabalho acordada.
+- **Integrado:** alterações incorporadas à branch utilizada pela equipe, sem depender de uma branch separada.
+- **Testado:** testes automatizados ou demonstração manual executados; registrar quais.
+- **Pendente:** ainda não implementado ou aguardando uma dependência.
+- **Revisão necessária:** implementado, mas ainda precisa de revisão, ajustes ou integração.
 
-Não marcar uma tarefa como concluída apenas porque o arquivo foi criado ou porque existe uma implementação em outra branch. Registrar também a evidência de teste e o estado da integração.
+Não marcar uma tarefa como concluída apenas porque o arquivo foi criado ou porque existe uma implementação em outra branch. Registrar também as evidências de teste e o estado da integração.

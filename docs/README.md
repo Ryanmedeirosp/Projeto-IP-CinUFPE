@@ -4,8 +4,8 @@ Esta pasta reúne os documentos de planejamento, decisões, acompanhamento e apr
 
 | Arquivo / pasta | Finalidade |
 |---|---|
-| `apresentacao.md` | Roteiro e checklist da apresentação. |
-| `checkpoints.md` | Rascunho do que foi realizado, próximos passos e dificuldades em cada checkpoint. |
+| `apresentacao.md` | Registro dos requisitos e checklist de preparação da apresentação, com acesso aos slides oficiais. |
+| `checkpoints.md` | Registro dos encontros de acompanhamento, com atividades realizadas, próximos passos, dificuldades e observações. |
 | `decisoes.md` | Registro das decisões tomadas pela equipe e seus motivos. |
 | `divisao_tarefas.md` | Responsabilidades previstas na apostila e acompanhamento das entregas reais. |
 | `fluxo_git.md` | Convenções para branches, commits e pull requests. |

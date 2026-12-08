@@ -188,15 +188,31 @@ Projeto-IP-CinUFPE/
 │   │   └── victory.wav
 │   ├── fonts/                      # Organização dos arquivos de fontes
 │   │   └── README.md
-│   ├── images/                     # Organização dos recursos visuais
+│   ├── images/                     # Imagens gerais
 │   │   └── README.md
+│   ├── items/                      # Sprites de moedas e armas
+│   │   ├── arco.png
+│   │   ├── espada.png
+│   │   ├── flecha.png
+│   │   └── moeda.png
 │   ├── maps/                       # Arquivos da arena
 │   │   ├── README.md
 │   │   ├── arena.png
 │   │   └── arena.txt
+│   ├── players/                    # Sprites dos jogadores
+│   │   ├── blue_warrior.png
+│   │   └── red_warrior.png
+│   ├── ui/                         # Elementos visuais da interface
+│   │   ├── heart_blue_0.png
+│   │   ├── heart_blue_1.png
+│   │   ├── heart_blue_2.png
+│   │   ├── heart_red_0.png
+│   │   ├── heart_red_1.png
+│   │   └── heart_red_2.png
+│   ├── CREDITOS_PLAYER_HUD.md     # Créditos e origem dos sprites
 │   └── README.md
 │
-├── docs/                           # Documentação e acompanhamento do projeto
+├── docs/                         # Documentação e acompanhamento do projeto
 │   ├── screenshots/                # Organização das capturas de tela
 │   │   └── README.md
 │   ├── README.md
@@ -248,9 +264,9 @@ Projeto-IP-CinUFPE/
 - **`tools/generate_assets.py`**: reúne a ferramenta auxiliar de geração de recursos.
 - **`testes/`**: contém os testes automatizados dos sistemas de arena e partida.
 - **`docs/`**: reúne os documentos de apresentação, decisões, checkpoints, fluxo de Git e divisão de tarefas.
-- **`assets/`**: organiza os recursos externos, separados em áudio, imagens, fontes e mapas.
+- **`assets/`**: organiza os recursos externos em áudio, fontes, imagens gerais, itens, mapas, jogadores e elementos da interface.
 
-As pastas `assets/fonts/` e `assets/images/` estão reservadas para recursos gráficos adicionais. Na versão atual, os jogadores e os coletáveis ainda utilizam representações geométricas provisórias. A imagem da arena é gerada a partir da matriz textual presente em `assets/maps/arena.txt`.
+Os recursos gráficos do jogo estão organizados em pastas específicas: `assets/players/` contém os sprites dos jogadores, `assets/items/` reúne os sprites dos itens e `assets/ui/` armazena elementos visuais da interface. A pasta `assets/images/` fica destinada a imagens gerais adicionais. A imagem da arena é gerada a partir da matriz textual presente em `assets/maps/arena.txt`.
 
 ### Responsabilidade dos módulos
 
