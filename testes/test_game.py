@@ -10,8 +10,10 @@ from main import App
 
 
 class JogadorFalso:
-    """Representa um jogador apenas com seu contador de moedas."""
-    def __init__(self, moedas):
+    """Representa um jogador com vida e contador de moedas."""
+
+    def __init__(self, vida, moedas):
+        self.vida = vida
         self.contadores = {'moeda': moedas}
 
 
@@ -70,39 +72,46 @@ class AplicacaoTeste(App):
 class TestDecideWinner(unittest.TestCase):
 
     def test_partida_ainda_nao_terminou(self):
-        jogadores = [JogadorFalso(5), JogadorFalso(3)]
+        jogadores = [JogadorFalso(5, 5), JogadorFalso(3, 3)]
 
         resultado = decide_winner(jogadores, 30)
 
         self.assertIsNone(resultado)
 
-    def test_jogador_1_vence_por_ter_mais_moedas(self):
-        jogadores = [JogadorFalso(8), JogadorFalso(4)]
+    def test_jogador_1_vence_por_ter_mais_vida(self):
+        jogadores = [JogadorFalso(5, 2), JogadorFalso(3, 8)]
 
         resultado = decide_winner(jogadores, 0)
 
         self.assertEqual(resultado, (1, 'tempo'))
 
-    def test_jogador_2_vence_por_ter_mais_moedas(self):
-        jogadores = [JogadorFalso(2), JogadorFalso(7)]
+    def test_jogador_2_vence_por_ter_mais_vida(self):
+        jogadores = [JogadorFalso(2, 8), JogadorFalso(5, 3)]
 
         resultado = decide_winner(jogadores, 0)
 
         self.assertEqual(resultado, (2, 'tempo'))
 
-    def test_empate_quando_jogadores_tem_mesma_quantidade_de_moedas(self):
-        jogadores = [JogadorFalso(5), JogadorFalso(5)]
-
-        resultado = decide_winner(jogadores, 0)
-
-        self.assertEqual(resultado, (0, 'tempo'))
-
-    def test_jogador_1_vence_por_tempo_mesmo_com_ambos_vivos(self):
-        jogadores = [JogadorFalso(moedas=8), JogadorFalso(moedas=3)]
+    def test_jogador_1_vence_por_ter_mais_moedas_com_vidas_iguais(self):
+        jogadores = [JogadorFalso(4, 8), JogadorFalso(4, 3)]
 
         resultado = decide_winner(jogadores, 0)
 
         self.assertEqual(resultado, (1, 'tempo'))
+
+    def test_jogador_2_vence_por_ter_mais_moedas_com_vidas_iguais(self):
+        jogadores = [JogadorFalso(4, 2), JogadorFalso(4, 7)]
+
+        resultado = decide_winner(jogadores, 0)
+
+        self.assertEqual(resultado, (2, 'tempo'))
+
+    def test_empate_em_vida_e_moedas_solicita_morte_subita(self):
+        jogadores = [JogadorFalso(3, 5), JogadorFalso(3, 5)]
+
+        resultado = decide_winner(jogadores, 0)
+
+        self.assertEqual(resultado, (0, 'tempo'))
 
 
 class TestEncerrarPorEliminacao(unittest.TestCase):
@@ -127,6 +136,7 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
 
     def test_jogador_1_vence_quando_ambos_sao_eliminados_e_tem_mais_moedas(self):
         jogo = Game.__new__(Game)
+        jogo.morte_subita = False
         jogo.jogadores = [JogadorComVida(vida=0, moedas=8), JogadorComVida(vida=0, moedas=3)]
         jogo.resultado = None
 
@@ -136,6 +146,7 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
 
     def test_jogador_2_vence_quando_ambos_sao_eliminados_e_tem_mais_moedas(self):
         jogo = Game.__new__(Game)
+        jogo.morte_subita = False
         jogo.jogadores = [JogadorComVida(vida=0, moedas=2), JogadorComVida(vida=0, moedas=7)]
         jogo.resultado = None
 
@@ -147,6 +158,17 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
         jogo = Game.__new__(Game)
         jogo.jogadores = [JogadorComVida(vida=0, moedas=5), JogadorComVida(vida=0, moedas=5)]
         jogo.resultado = None
+        jogo.morte_subita = False
+
+        jogo.encerrar_por_eliminacao()
+
+        self.assertEqual(jogo.resultado, (0, 'eliminação'))
+
+    def test_empate_na_morte_subita_quando_ambos_sao_eliminados(self):
+        jogo = Game.__new__(Game)
+        jogo.jogadores = [JogadorComVida(vida=0, moedas=8), JogadorComVida(vida=0, moedas=3)]
+        jogo.resultado = None
+        jogo.morte_subita = True
 
         jogo.encerrar_por_eliminacao()
 
