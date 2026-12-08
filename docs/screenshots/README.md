@@ -1,18 +1,31 @@
-# docs/screenshots/
+# Capturas de tela
 
-Capturas de tela do jogo **funcionando**. São obrigatórias na entrega: aparecem no README (relatório) e na galeria de projetos da disciplina.
+Esta pasta reúne capturas de tela da versão final do **AssaCIn's Creed**, utilizadas para documentar o funcionamento do jogo e ilustrar o relatório principal.
 
-## O que capturar (mínimo)
-1. Tela inicial / menu (se houver).
-2. Os dois jogadores se movendo na arena, com armas e itens no chão.
-3. A interface mostrando o contador de **cada tipo de coletável** (coração vermelho, coração verde, bônus de velocidade e poção), com valores diferentes de zero.
-4. Um combate (ataque, escudo ou flecha).
-5. Tela de fim de rodada e de fim de partida.
+## O que capturar
+
+As capturas devem demonstrar as principais etapas e funcionalidades do jogo:
+
+1. **Menu inicial:** tela de entrada do jogo.
+2. **Partida:** os dois jogadores na arena, com a interface de jogo visível.
+3. **Combate:** demonstração de uma interação de combate, incluindo armas ou projéteis.
+4. **Resultado:** tela apresentada ao final da partida, mostrando o resultado da disputa.
+
+Sempre que possível, as imagens devem evidenciar também elementos como moedas, armas, vida dos jogadores, itens disponíveis na arena e a transição para a Morte Súbita.
 
 ## Padrão de nomes
-`01_menu.png`, `02_arena.png`, `03_contadores.png`, `04_combate.png`, `05_fim_de_partida.png`
 
-## Dicas
-- Tirar os prints da versão final do jogo, perto da entrega.
-- Um GIF curto do jogo rodando (`gameplay.gif`) deixa o README bem melhor.
-- Depois de adicionar, colocar as imagens na seção "Capturas de tela" do README principal.
+| Arquivo | Conteúdo |
+|---|---|
+| `menu.png` | Menu inicial. |
+| `partida.png` | Partida em andamento, preferencialmente evidenciando a Morte Súbita. |
+| `combate.png` | Demonstração do combate. |
+| `resultado.png` | Resultado da partida. |
+
+## Recomendações
+
+- Capturar imagens da versão final, integrada e funcional do jogo.
+- Evitar capturas com erros, elementos incompletos ou informações de depuração.
+- Garantir que os elementos importantes da interface estejam visíveis.
+- Adicionar as imagens à seção **Capturas de tela** do `README.md` principal.
+- Um GIF curto da jogabilidade (`gameplay.gif`) pode complementar a documentação.

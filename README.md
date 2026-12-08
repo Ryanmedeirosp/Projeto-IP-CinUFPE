@@ -16,7 +16,7 @@ O sistema de coletáveis contempla três tipos de objetos: moedas, espadas e arc
 
 O combate permite utilizar duas armas: a espada, que realiza ataques próximos ao jogador, e o arco, que dispara projéteis na direção para a qual o personagem está apontando. Os ataques podem atingir o adversário e reduzir sua vida. As flechas também são interrompidas quando encontram paredes da arena.
 
-**Objetivo do jogador:** coletar o maior número possível de moedas e utilizar as armas para derrotar o adversário. Se o tempo terminar, vence quem tiver coletado mais moedas. Se um jogador perder toda a vida antes disso, o outro vence; em caso de empate na vida, a quantidade de moedas determina o resultado.
+**Objetivo do jogador:** coletar moedas e utilizar as armas disponíveis para derrotar o adversário. Se o tempo terminar, vence quem tiver mais vida. Em caso de empate na vida, vence quem tiver mais moedas. Se ambos também tiverem a mesma quantidade de moedas, inicia-se a Morte Súbita. Se um jogador for eliminado antes do fim do tempo, o adversário vence. Caso os dois sejam eliminados simultaneamente fora da Morte Súbita, as moedas determinam o vencedor ou o empate. Durante a Morte Súbita, a eliminação simultânea resulta em empate.
 
 ### Estado atual
 
@@ -32,7 +32,7 @@ O sistema de combate é integrado à lógica da partida. Cada jogador possui uma
 
 A interface HUD apresenta os nomes dos jogadores, seus controles, a quantidade coletada de cada tipo de item, a vida atual, a arma equipada e o número de utilizações restantes, além do cronômetro da partida.
 
-A partida possui duração de 60 segundos. Quando o cronômetro chega a zero, a função `decide_winner()` compara a quantidade de moedas coletadas pelos jogadores e determina o vencedor ou um empate. Caso um jogador perca toda a vida, o método `encerrar_por_eliminacao()` determina o resultado considerando a vida restante e, em caso de igualdade, a quantidade de moedas. O resultado é apresentado em uma tela própria, que permite iniciar uma nova partida ou retornar ao menu principal.
+A partida possui duração de 60 segundos. Quando o cronômetro chega a zero, a função `decide_winner()` compara primeiro a vida dos jogadores. Se houver diferença, vence quem tiver mais vida. Se a vida for igual, vence quem tiver mais moedas. Caso ambos também tenham a mesma quantidade de moedas, inicia-se a Morte Súbita. Durante essa etapa, os jogadores retornam às posições iniciais com 1 ponto de vida, mantendo os demais elementos da partida. Se um jogador for eliminado, o adversário vence. Em caso de eliminação simultânea, o resultado é empate. Fora da Morte Súbita, quando os dois jogadores são eliminados simultaneamente, a quantidade de moedas desempata o resultado; se também for igual, a partida termina empatada. O resultado é apresentado em uma tela própria, que permite iniciar uma nova partida ou retornar ao menu principal.
 
 O projeto também possui um sistema de áudio integrado à aplicação. Ele permite controlar o volume, reproduzir músicas de fundo de acordo com a tela atual e executar efeitos sonoros associados à coleta de itens, aos ataques, aos golpes recebidos e ao encerramento da partida.
 
@@ -188,15 +188,31 @@ Projeto-IP-CinUFPE/
 │   │   └── victory.wav
 │   ├── fonts/                      # Organização dos arquivos de fontes
 │   │   └── README.md
-│   ├── images/                     # Organização dos recursos visuais
+│   ├── images/                     # Imagens gerais
 │   │   └── README.md
+│   ├── items/                      # Sprites de moedas e armas
+│   │   ├── arco.png
+│   │   ├── espada.png
+│   │   ├── flecha.png
+│   │   └── moeda.png
 │   ├── maps/                       # Arquivos da arena
 │   │   ├── README.md
 │   │   ├── arena.png
 │   │   └── arena.txt
+│   ├── players/                    # Sprites dos jogadores
+│   │   ├── blue_warrior.png
+│   │   └── red_warrior.png
+│   ├── ui/                         # Elementos visuais da interface
+│   │   ├── heart_blue_0.png
+│   │   ├── heart_blue_1.png
+│   │   ├── heart_blue_2.png
+│   │   ├── heart_red_0.png
+│   │   ├── heart_red_1.png
+│   │   └── heart_red_2.png
+│   ├── CREDITOS_PLAYER_HUD.md     # Créditos e origem dos sprites
 │   └── README.md
 │
-├── docs/                           # Documentação e acompanhamento do projeto
+├── docs/                         # Documentação e acompanhamento do projeto
 │   ├── screenshots/                # Organização das capturas de tela
 │   │   └── README.md
 │   ├── README.md
@@ -248,9 +264,9 @@ Projeto-IP-CinUFPE/
 - **`tools/generate_assets.py`**: reúne a ferramenta auxiliar de geração de recursos.
 - **`testes/`**: contém os testes automatizados dos sistemas de arena e partida.
 - **`docs/`**: reúne os documentos de apresentação, decisões, checkpoints, fluxo de Git e divisão de tarefas.
-- **`assets/`**: organiza os recursos externos, separados em áudio, imagens, fontes e mapas.
+- **`assets/`**: organiza os recursos externos em áudio, fontes, imagens gerais, itens, mapas, jogadores e elementos da interface.
 
-As pastas `assets/fonts/` e `assets/images/` estão reservadas para recursos gráficos adicionais. Na versão atual, os jogadores e os coletáveis ainda utilizam representações geométricas provisórias. A imagem da arena é gerada a partir da matriz textual presente em `assets/maps/arena.txt`.
+Os recursos gráficos do jogo estão organizados em pastas específicas: `assets/players/` contém os sprites dos jogadores, `assets/items/` reúne os sprites dos itens e `assets/ui/` armazena elementos visuais da interface. A pasta `assets/images/` fica destinada a imagens gerais adicionais. A imagem da arena é gerada a partir da matriz textual presente em `assets/maps/arena.txt`.
 
 ### Responsabilidade dos módulos
 
@@ -403,15 +419,15 @@ A equipe dividiu o desenvolvimento em módulos, de acordo com as responsabilidad
 
 **Qual foi o maior erro cometido durante o projeto? Como vocês lidaram com ele?**
 
-_Resposta._
+O maior erro foi mudar a proposta do projeto várias vezes ao longo do desenvolvimento, sem consolidar previamente as decisões sobre o funcionamento do jogo. Isso fez com que precisássemos reajustar diversos arquivos e adaptar partes do código que já haviam sido desenvolvidas, gerando retrabalho. Lidamos com isso reorganizando a estrutura do projeto, redefinindo as responsabilidades dos módulos e alinhando a implementação à proposta final.
 
 **Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram com ele?**
 
-_Resposta._
+O maior desafio foi integrar as diferentes partes do jogo, desenvolvidas por integrantes distintos da equipe. Como cada pessoa ficou responsável por módulos específicos, foi necessário garantir que todos seguissem uma estrutura compatível e que os sistemas funcionassem corretamente em conjunto. Lidamos com esse desafio realizando ajustes durante a integração, corrigindo incompatibilidades e testando o funcionamento geral do jogo.
 
 **Quais as lições aprendidas durante o projeto?**
 
-_Resposta._
+Durante o projeto, aprendemos a importância de planejar a estrutura do código antes de iniciar a implementação, dividir responsabilidades de forma organizada e manter uma comunicação constante entre os integrantes. Também desenvolvemos habilidades práticas em Python, Pygame, programação orientada a objetos, Git e GitHub. Além disso, percebemos que a integração e os testes frequentes são fundamentais para identificar problemas e garantir que os diferentes módulos funcionem corretamente em conjunto.
 
 ---
 

@@ -1,29 +1,46 @@
 # Apresentação
 
-## Regras do enunciado
-- Presencial, na data do cronograma da disciplina.
-- **Todos os membros apresentam.**
-- Duração máxima de **8 minutos**.
-- Slides no Google Slides (ou equivalente), usando o **template fornecido pelos professores**.
-- Os tópicos dos slides seguem os tópicos do relatório, de forma resumida.
-- O jogo deve ser **executado ao vivo** durante a apresentação.
-- Os slides devem ser compartilhados com os professores e o link vai na planilha.
+## Requisitos da apresentação
 
-**Link dos slides:** _(colar aqui)_
+- A apresentação deve ocorrer presencialmente, na data definida no cronograma da disciplina.
+- Todos os integrantes da equipe devem participar.
+- A duração máxima é de 8 minutos.
+- Os slides devem utilizar o template fornecido pelos professores ou um equivalente autorizado.
+- O conteúdo dos slides deve resumir os tópicos correspondentes do relatório.
+- O jogo deve ser executado ao vivo durante a apresentação.
+- Os slides devem ser compartilhados com os professores, e o link deve ser inserido na planilha da disciplina.
 
-## Roteiro sugerido (≈ 8 min)
+## Material da apresentação
 
-| Tempo | Slide / parte | Quem apresenta |
-|---|---|---|
-| 0:30 | Título do projeto e equipe | |
-| 1:00 | Ideia do jogo e como jogar | |
-| 1:30 | Arquitetura e organização do código | |
-| 1:00 | Ferramentas e bibliotecas (com justificativa) | |
-| 1:00 | Conceitos da disciplina usados (e onde) | |
-| 2:00 | **Demonstração ao vivo** | |
-| 1:00 | Desafios, erros e lições aprendidas | |
+**Slides oficiais:** _(inserir link do arquivo compartilhado pela equipe)_
+
+**Responsabilidade:** manter este link atualizado caso a equipe substitua ou reorganize o arquivo de apresentação.
 
 ## Antes do dia
-- [ ] Testar o jogo no computador que será usado (instalar `requirements.txt` antes).
-- [ ] Ensaiar com cronômetro.
-- [ ] Ter um vídeo gravado do jogo como plano B, caso algo dê errado ao vivo.
+## Checklist de preparação
+
+### Material
+- [ ] Conferir se os slides seguem o template fornecido pelos professores.
+- [ ] Conferir se o conteúdo está coerente com a versão final do relatório.
+- [ ] Confirmar que todos os integrantes estão contemplados na apresentação.
+- [ ] Compartilhar os slides com os professores.
+- [ ] Inserir o link dos slides na planilha da disciplina.
+
+### Demonstração do jogo
+- [ ] Testar a execução da versão final do jogo no computador da apresentação.
+- [ ] Conferir menu, movimentação, coleta de itens e combate.
+- [ ] Testar o encerramento por eliminação.
+- [ ] Testar a transição para a Morte Súbita.
+- [ ] Conferir a tela de resultado e as opções de reinício e retorno ao menu.
+- [ ] Preparar um vídeo da jogabilidade como alternativa à demonstração ao vivo.
+
+### Ensaio
+- [ ] Ensaiar a apresentação completa com cronômetro.
+- [ ] Confirmar que a apresentação não ultrapassa 8 minutos.
+- [ ] Verificar se todos os integrantes conhecem a própria participação e a sequência da apresentação.
+
+## Observações
+
+- O roteiro, a distribuição das falas e a sequência dos slides devem ser consultados diretamente no arquivo oficial da apresentação.
+- Este documento funciona como checklist de preparação e não substitui os slides nem o relatório do projeto.
+- Após a apresentação, o checklist pode ser atualizado para registrar a conclusão das atividades.

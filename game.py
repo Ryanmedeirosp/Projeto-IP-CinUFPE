@@ -16,13 +16,22 @@ def decide_winner(jogadores, tempo_restante):
     if tempo_restante > 0:
         return None
 
-    moedas_jogador_1 = jogadores[0].contadores['moeda']
-    moedas_jogador_2 = jogadores[1].contadores['moeda']
+    vida_1 = jogadores[0].vida
+    vida_2 = jogadores[1].vida
 
-    if moedas_jogador_1 > moedas_jogador_2:
+    if vida_1 > vida_2:
         return (1, 'tempo')
 
-    elif moedas_jogador_2 > moedas_jogador_1:
+    elif vida_2 > vida_1:
+        return (2, 'tempo')
+
+    moedas_1 = jogadores[0].contadores['moeda']
+    moedas_2 = jogadores[1].contadores['moeda']
+
+    if moedas_1 > moedas_2:
+        return (1, 'tempo')
+
+    elif moedas_2 > moedas_1:
         return (2, 'tempo')
 
     else:
@@ -60,9 +69,14 @@ class Game:
                 vencedor = 1
             else:
                 vencedor = 2
+
+        elif self.morte_subita:
+            vencedor = 0
+
         else:
             moedas_1 = self.jogadores[0].contadores['moeda']
             moedas_2 = self.jogadores[1].contadores['moeda']
+
             if moedas_1 > moedas_2:
                 vencedor = 1
             elif moedas_2 > moedas_1:
@@ -71,7 +85,6 @@ class Game:
                 vencedor = 0
 
         self.resultado = (vencedor, 'eliminação')
-
 
     def iniciar_morte_subita(self):
         """Continua a mesma partida (moedas, armas e itens no chão ficam); só a vida muda."""
@@ -85,6 +98,7 @@ class Game:
         for jogador, inicio in zip(self.jogadores, self.arena.posicoes_iniciais):
             jogador.vida = 1
             jogador.recarga = 0.0
+            jogador.tempo_efeito_dano = 0.0
             jogador.posicao = pygame.Vector2(inicio)
             jogador.sincronizar_retangulo()
 
