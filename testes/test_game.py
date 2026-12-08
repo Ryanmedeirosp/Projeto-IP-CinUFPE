@@ -255,6 +255,50 @@ class TestIntegracaoMorteSubita(unittest.TestCase):
         self.assertTrue(app.resultado_encaminhado)
         self.assertFalse(app.morte_subita_iniciada)
 
+    def test_empate_por_tempo_inicia_morte_subita(self):
+        class JogoFalso:
+            resultado = (0, 'tempo')
+
+            def update(self, delta_tempo, teclas, elapsed, apertadas):
+                pass
+
+        app = AplicacaoTeste()
+        app.jogo = JogoFalso()
+
+        import pygame
+        get_pressed_original = pygame.key.get_pressed
+        pygame.key.get_pressed = lambda: None
+
+        try:
+            app._atualizar(0.016, 0.016)
+        finally:
+            pygame.key.get_pressed = get_pressed_original
+
+        self.assertTrue(app.morte_subita_iniciada)
+        self.assertFalse(app.resultado_encaminhado)
+
+    def test_empate_por_eliminacao_encaminha_para_resultado(self):
+        class JogoFalso:
+            resultado = (0, 'eliminação')
+
+            def update(self, delta_tempo, teclas, elapsed, apertadas):
+                pass
+
+        app = AplicacaoTeste()
+        app.jogo = JogoFalso()
+
+        import pygame
+        get_pressed_original = pygame.key.get_pressed
+        pygame.key.get_pressed = lambda: None
+
+        try:
+            app._atualizar(0.016, 0.016)
+        finally:
+            pygame.key.get_pressed = get_pressed_original
+
+        self.assertTrue(app.resultado_encaminhado)
+        self.assertFalse(app.morte_subita_iniciada)
+
 
 if __name__ == '__main__':
     unittest.main()
