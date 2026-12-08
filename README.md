@@ -403,15 +403,15 @@ A equipe dividiu o desenvolvimento em módulos, de acordo com as responsabilidad
 
 **Qual foi o maior erro cometido durante o projeto? Como vocês lidaram com ele?**
 
-_Resposta._
+O maior erro foi mudar a proposta do projeto várias vezes ao longo do desenvolvimento, sem consolidar previamente as decisões sobre o funcionamento do jogo. Isso fez com que precisássemos reajustar diversos arquivos e adaptar partes do código que já haviam sido desenvolvidas, gerando retrabalho. Lidamos com isso reorganizando a estrutura do projeto, redefinindo as responsabilidades dos módulos e alinhando a implementação à proposta final.
 
 **Qual foi o maior desafio enfrentado durante o projeto? Como vocês lidaram com ele?**
 
-_Resposta._
+O maior desafio foi integrar as diferentes partes do jogo, desenvolvidas por integrantes distintos da equipe. Como cada pessoa ficou responsável por módulos específicos, foi necessário garantir que todos seguissem uma estrutura compatível e que os sistemas funcionassem corretamente em conjunto. Lidamos com esse desafio realizando ajustes durante a integração, corrigindo incompatibilidades e testando o funcionamento geral do jogo.
 
 **Quais as lições aprendidas durante o projeto?**
 
-_Resposta._
+Durante o projeto, aprendemos a importância de planejar a estrutura do código antes de iniciar a implementação, dividir responsabilidades de forma organizada e manter uma comunicação constante entre os integrantes. Também desenvolvemos habilidades práticas em Python, Pygame, programação orientada a objetos, Git e GitHub. Além disso, percebemos que a integração e os testes frequentes são fundamentais para identificar problemas e garantir que os diferentes módulos funcionem corretamente em conjunto.
 
 ---
 
