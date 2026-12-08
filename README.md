@@ -16,7 +16,7 @@ O sistema de coletáveis contempla três tipos de objetos: moedas, espadas e arc
 
 O combate permite utilizar duas armas: a espada, que realiza ataques próximos ao jogador, e o arco, que dispara projéteis na direção para a qual o personagem está apontando. Os ataques podem atingir o adversário e reduzir sua vida. As flechas também são interrompidas quando encontram paredes da arena.
 
-**Objetivo do jogador:** coletar o maior número possível de moedas e utilizar as armas para derrotar o adversário. Se o tempo terminar, vence quem tiver coletado mais moedas. Se um jogador perder toda a vida antes disso, o outro vence; em caso de empate na vida, a quantidade de moedas determina o resultado.
+**Objetivo do jogador:** coletar moedas e utilizar as armas disponíveis para derrotar o adversário. Se o tempo terminar, vence quem tiver mais vida. Em caso de empate na vida, vence quem tiver mais moedas. Se ambos também tiverem a mesma quantidade de moedas, inicia-se a Morte Súbita. Se um jogador for eliminado antes do fim do tempo, o adversário vence. Caso os dois sejam eliminados simultaneamente fora da Morte Súbita, as moedas determinam o vencedor ou o empate. Durante a Morte Súbita, a eliminação simultânea resulta em empate.
 
 ### Estado atual
 
