@@ -230,6 +230,49 @@ class TestEncerrarPorEliminacao(unittest.TestCase):
         self.assertEqual(jogo.jogadores[1].vida, 0)
         self.assertEqual(jogo.resultado, (1, 'eliminação'))
 
+    def test_iniciar_morte_subita_reinicia_estado_dos_jogadores(self):
+        class JogadorFalso:
+            def __init__(self):
+                self.vida = 0
+                self.recarga = 5.0
+                self.posicao = None
+                self.sincronizado = False
+
+            def sincronizar_retangulo(self):
+                self.sincronizado = True
+
+        class ArenaFalsa:
+            posicoes_iniciais = [(10, 20), (30, 40)]
+
+        class CombateFalso:
+            def __init__(self):
+                self.projeteis = [1, 2]
+                self.golpes = [1, 2]
+
+        jogo = Game.__new__(Game)
+        jogo.arena = ArenaFalsa()
+        jogo.jogadores = [JogadorFalso(), JogadorFalso()]
+        jogo.combate = CombateFalso()
+        jogo.morte_subita = False
+        jogo.resultado = (0, 'tempo')
+        jogo.tempo_parado = 0
+
+        jogo.iniciar_morte_subita()
+
+        self.assertTrue(jogo.morte_subita)
+        self.assertIsNone(jogo.resultado)
+        self.assertEqual(jogo.tempo_parado, 2.0)
+
+        for jogador in jogo.jogadores:
+            self.assertEqual(jogador.vida, 1)
+            self.assertEqual(jogador.recarga, 0.0)
+            self.assertTrue(jogador.sincronizado)
+
+        self.assertEqual(tuple(jogo.jogadores[0].posicao), (10, 20))
+        self.assertEqual(tuple(jogo.jogadores[1].posicao), (30, 40))
+        self.assertEqual(jogo.combate.projeteis, [])
+        self.assertEqual(jogo.combate.golpes, [])
+
 
 class TestIntegracaoMorteSubita(unittest.TestCase):
 
