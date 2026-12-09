@@ -73,7 +73,19 @@ Os requisitos acima correspondem às funcionalidades presentes na versão integr
 - Python 3.10 ou superior instalado.
 - Git instalado para clonar o repositório.
 
-### Instalação
+### Execução rápida no Windows (um único comando)
+
+Para um computador com Windows que não tenha Python nem Git (por exemplo, só com o VS Code), abra um terminal PowerShell (no VS Code: **Terminal → New Terminal**) e cole o comando abaixo:
+
+```powershell
+winget install -e --id Python.Python.3.12 --scope user --silent --accept-package-agreements --accept-source-agreements; winget install -e --id Git.Git --silent --accept-package-agreements --accept-source-agreements; $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); $py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"; if (-not (Test-Path $py)) { $py = 'python' }; if (Test-Path Projeto-IP-CinUFPE) { git -C Projeto-IP-CinUFPE pull } else { git clone https://github.com/Ryanmedeirosp/Projeto-IP-CinUFPE.git }; cd Projeto-IP-CinUFPE; if (-not (Test-Path .venv)) { & $py -m venv .venv }; .\.venv\Scripts\python -m pip install -r requirements.txt; if ($LASTEXITCODE) { .\.venv\Scripts\python -m pip install pygame-ce }; .\.venv\Scripts\python main.py
+```
+
+O comando instala o Python 3.12 e o Git pelo `winget`, clona o repositório (ou atualiza com `git pull`, se a pasta já existir), cria o ambiente virtual `.venv`, instala as dependências do `requirements.txt` e abre o jogo. Se o `pygame` não puder ser instalado (por exemplo, em versões muito novas do Python), o comando instala o `pygame-ce`, que é compatível com o código. O mesmo comando pode ser usado depois para atualizar e rodar o jogo novamente.
+
+> Se o `winget` não estiver disponível, instale o Python 3.12 pelo site [python.org](https://www.python.org/downloads/), marcando a opção **"Add python.exe to PATH"**, e siga a instalação manual abaixo.
+
+### Instalação manual
 
 1. Clone o repositório e entre na pasta do projeto:
 
