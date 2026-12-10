@@ -49,8 +49,6 @@ O projeto contempla os requisitos mínimos definidos para a atividade:
 - [x] Código estruturado com **Orientação a Objetos**.
 - [x] Desenvolvido exclusivamente em **Python**.
 
-Os requisitos acima correspondem às funcionalidades presentes na versão integrada do projeto. Recursos adicionais devem ser descritos de acordo com sua implementação efetiva.
-
 ---
 
 ## 👥 Equipe
@@ -388,7 +386,7 @@ A equipe dividiu o desenvolvimento em módulos, de acordo com as responsabilidad
 | Daniel Barros | `player.py`, `hud.py` | Movimentação e estados dos jogadores, além das informações e dos elementos apresentados na interface HUD |
 | Ryan Medeiros | `arena.py`, `graphics.py` | Construção da arena, matriz de colisão, posições livres, carregamento e cache de recursos gráficos e testes relacionados |
 | Pedro Arthur | `weapon.py`, `projectile.py` | Desenvolvimento do sistema de combate, implementação das armas, gerenciamento dos ataques, projéteis e verificações de colisão |
-| Davi Ferro | `collectible.py`, `settings.py` | Geração e coleta de itens, contadores, configurações e parâmetros do jogo |
+| Davi Ferro | `collectible.py`, `settings.py` | Geração e coleta de itens, contadores, configurações, parâmetros do jogo e implementação da Morte Súbita|
 | Tiago Leal | `menu.py`, `audio.py` | Menus, navegação entre telas, opções, créditos e gerenciamento de músicas e efeitos sonoros |
 | Lucas Rangel | `game.py`, `main.py` | Integração dos sistemas, estados da aplicação, ciclo da partida, temporizador e regras de encerramento |
 
@@ -428,14 +426,3 @@ O maior desafio foi integrar as diferentes partes do jogo, desenvolvidas por int
 **Quais as lições aprendidas durante o projeto?**
 
 Durante o projeto, aprendemos a importância de planejar a estrutura do código antes de iniciar a implementação, dividir responsabilidades de forma organizada e manter uma comunicação constante entre os integrantes. Também desenvolvemos habilidades práticas em Python, Pygame, programação orientada a objetos, Git e GitHub. Além disso, percebemos que a integração e os testes frequentes são fundamentais para identificar problemas e garantir que os diferentes módulos funcionem corretamente em conjunto.
-
----
-
-## 📦 Entregas
-
-Até a data da apresentação, preencher na planilha da disciplina:
-
-- [ ] Link deste repositório no GitHub
-- [ ] Link do relatório (este README)
-- [ ] Link dos slides da apresentação (ver [`docs/apresentacao.md`](docs/apresentacao.md))
-- [ ] Aba "Checkpoints" atualizada antes de cada checkpoint (ver [`docs/checkpoints.md`](docs/checkpoints.md))
